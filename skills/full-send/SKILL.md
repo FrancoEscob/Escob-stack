@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Lleva un cambio de punta a punta sin frenar: Acuerdo, implementación, prueba, revisión, PR, merge a producción y comprobación en vivo. Usala solo cuando Franco diga explícitamente "full send"; si dice "full stop" o no autorizó el merge, no la uses.
+description: "Lleva un cambio de punta a punta sin frenar: Acuerdo, implementación, prueba, revisión, PR, merge a producción y comprobación en vivo. Usala solo cuando Franco diga explícitamente \"full send\"; si dice \"full stop\" o no autorizó el merge, no la uses."
 ---
 
 # Full send
