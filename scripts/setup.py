@@ -101,7 +101,20 @@ def separar(texto: str):
     return afuera.strip(), hubo
 
 
+def traer_no_redistribuibles():
+    """Las skills sin licencia para redistribuir no van en el repo: se bajan de su fuente al instalar."""
+    import json, subprocess
+    fuentes = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
+    faltan = [n for n, f in fuentes.items() if f.get("redistribuir") is False and not (ROOT / "skills" / n / "SKILL.md").exists()]
+    if faltan:
+        print(f"Bajando de su fuente (no se redistribuyen): {', '.join(faltan)}")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "sync.py"), *faltan], check=False)
+    return sorted(p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists())
+
+
 def main():
+    global PACK
+    PACK = traer_no_redistribuibles()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aplicar", action="store_true", help="hacer los cambios (sin esto solo muestra el plan)")
     ap.add_argument("--archivar", action="store_true", help="archivar las skills instaladas que no son del pack")

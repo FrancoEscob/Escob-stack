@@ -67,5 +67,5 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 
 - Emil Kowalski, Matt Pocock y Corey Haines: MIT, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
-- Benji Taylor: su repo no declara licencia. Este repo es privado y la uso solo para mí.
+- Benji Taylor (`stageshow`): su repo no declara licencia, así que no se incluye acá: `setup` la baja de su repo al instalar.
 - Las propias: sin licencia, privadas.

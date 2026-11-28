@@ -104,7 +104,8 @@
     "ref": "main",
     "path": "stageshow",
     "license": "sin licencia declarada",
-    "description": "Build miniature faux product UI as a still illustration or animated cursor demo (app windows, dashboards, phones, terminals, bento tiles) for marketing pages, feature cards, or docs heroes. Use when asked for a mocked product shot, UI illustration, or animated walkthrough. Not for real working app screens or full landing-page layout (use visual-cognitive-load)."
+    "description": "Build miniature faux product UI as a still illustration or animated cursor demo (app windows, dashboards, phones, terminals, bento tiles) for marketing pages, feature cards, or docs heroes. Use when asked for a mocked product shot, UI illustration, or animated walkthrough. Not for real working app screens or full landing-page layout (use visual-cognitive-load).",
+    "redistribuir": false
   },
   "diagnosing-bugs": {
     "repo": "mattpocock/skills",
