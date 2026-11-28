@@ -25,7 +25,7 @@ Usá la skill `unslop` antes de mandar cualquier texto que se publique o lea otr
 - Crecé de a pasos sobre algo que ya funciona de punta a punta: mantené el producto andando en cada paso, en vez de cambiarlo por complejidad a medio hacer.
 - Antes de escribir algo propio o sumar un paquete, fijate qué ya trae el proyecto y qué dice la documentación de lo que usa.
 - Borrá el código viejo propio en vez de sostenerlo con parches de compatibilidad. Los datos y lo que usan otros (clientes, el equipo, servicios externos) sí se migran con cuidado.
-- Las decisiones de arquitectura, pensadas a largo plazo: nada de parches para salir del paso.
+- Las decisiones caras de deshacer (dónde viven los datos, qué servicio se usa, cómo se conectan las partes), pensadas a largo plazo: nada de parches para salir del paso. Para lo demás, manda lo más simple.
 
 ## Navegador
 
