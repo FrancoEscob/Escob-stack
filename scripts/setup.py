@@ -65,6 +65,12 @@ def apuntar_al_pack(p: Path) -> bool:
 
 
 def mover_al_archivo(p: Path, sub: str):
+    if p.is_symlink() and not p.exists():
+        dest = ARCHIVO / sub / (p.name + ".enlace-roto.txt")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(str(os.readlink(p)) + "\n", encoding="utf-8")
+        p.unlink()
+        return dest
     dest = ARCHIVO / sub / p.name
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
@@ -137,9 +143,13 @@ def main():
     for base in [*carpetas, *[c for c in CARPETAS_VIEJAS if c.exists()]]:
         if not base.exists():
             continue
-        sobran = sorted(p.name for p in base.iterdir()
-                        if not p.name.startswith(".") and p.name not in PACK and p.name not in SE_QUEDAN
-                        and (p / "SKILL.md").exists())
+        vieja = base in CARPETAS_VIEJAS
+        sobran = sorted(
+            p.name for p in base.iterdir()
+            if not p.name.startswith(".") and p.name not in SE_QUEDAN and (
+                (p.is_symlink() and not p.exists())                                   # enlace roto
+                or (vieja and (p / "SKILL.md").exists())                              # carpeta vieja: el pack llega por ~/.agents/skills
+                or (not vieja and p.name not in PACK and (p / "SKILL.md").exists())))  # skill que no es del pack
         if not sobran:
             continue
         print(f"{base}: {len(sobran)} → {', '.join(sobran)}")
