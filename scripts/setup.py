@@ -170,6 +170,28 @@ def main():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(contenido, encoding="utf-8")
 
+    print("\n== Programas que usan las skills")
+    import subprocess
+    ab = shutil.which("agent-browser")
+    if ab:
+        v = subprocess.run([ab, "--version"], capture_output=True, text=True).stdout.strip()
+        print(f"agent-browser: {v} (skill navegador y social-fetch)")
+    else:
+        npm = shutil.which("npm")
+        print("agent-browser: falta (lo usan las skills navegador y social-fetch)"
+              + ("; se instala con npm" if npm else "; falta también Node/npm: instalalo primero"))
+        if hacer and npm:
+            subprocess.run([npm, "install", "-g", "agent-browser"], check=False)
+            ab = shutil.which("agent-browser")
+            if ab:
+                subprocess.run([ab, "install"], check=False)
+    perfiles = HOME / ".agent-browser" / "perfiles"
+    hechos = sorted(p.name for p in perfiles.iterdir()) if perfiles.exists() else []
+    faltan = [p for p in ("work", "ttshop") if p not in hechos]
+    if faltan:
+        print(f"Perfiles del agente sin sesión todavía: {', '.join(faltan)}. Franco inicia sesión una vez con "
+              f"python3 skills/navegador/scripts/perfil.py login <perfil> <url>")
+
     print("\n" + ("Listo." if hacer else "Nada cambió. Para aplicar: python3 scripts/setup.py --aplicar"))
     if hacer:
         print("Copias de seguridad y archivados en:", ARCHIVO)

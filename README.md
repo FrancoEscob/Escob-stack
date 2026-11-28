@@ -38,6 +38,9 @@ Revisar código no tiene skill a propósito: la de Matt se probó contra las alt
 
 Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
 
+**Navegador**
+- `navegador`: cómo usar `agent-browser` sin tocar las ventanas de Franco, con perfiles propios del agente (`work`, `ttshop`) y una copia por tarea. Propia.
+
 **Texto e información**
 - `unslop`: saca las marcas de texto escrito por IA. Propia.
 - `watch-video`: transcripción y momentos clave de un video (YouTube, Loom, MP4…). [Corey Haines](https://github.com/coreyhaines31/makerskills), MIT.

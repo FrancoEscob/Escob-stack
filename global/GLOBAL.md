@@ -29,7 +29,9 @@ Usá la skill `unslop` antes de mandar cualquier texto que se publique o lea otr
 
 ## Navegador
 
-PENDIENTE: se define cuando Franco decida si se migra a agent-browser con perfiles propios del agente (y cómo queda cada agente en Linux y Windows).
+- Para mirar rápido algo que estás construyendo dentro de T3 (localhost, una página pública), alcanza su navegador integrado (`preview_*`).
+- Para todo lo demás, `agent-browser` con la skill `navegador`: maneja su propio navegador invisible, así nunca toca mis ventanas, y funciona igual en Linux y Windows. Los sitios donde estoy logueado se usan con una copia de los perfiles del agente (`work` o `ttshop`), una por tarea.
+- Si un sitio pide iniciar sesión, no lo hagas vos ni me pidas la contraseña: decime qué sitio y qué perfil, y lo hago una vez.
 
 ## Grilling
 

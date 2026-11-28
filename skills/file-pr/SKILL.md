@@ -76,7 +76,7 @@ Todo PR que cambie algo que alguien ve (pantalla, correo, PDF, widget, texto) ll
   En la descripción, enlazá cada imagen con el commit que imprimió el último comando (no con el nombre de la rama, así el link no se rompe si después cambia `capturas-pr`):
   `https://github.com/<dueño>/<repo>/blob/<commit>/pr-<n>/antes.png?raw=true`
 
-  Funciona para cualquiera con acceso al repo, también en repos privados (probado). Pasá las imágenes a JPG o achicalas si pesan más de 500 KB. En Origin este método no está probado: si la imagen no se ve, subila desde el editor web del PR en el `input[type=file]` con el navegador disponible (en T3, `preview_act` con `upload`; en browser-harness, `DOM.setFileInputFiles`).
+  Funciona para cualquiera con acceso al repo, también en repos privados (probado). Pasá las imágenes a JPG o achicalas si pesan más de 500 KB. En Origin este método no está probado: si la imagen no se ve, subila desde el editor web del PR en el `input[type=file]` con la skill `navegador` (perfil `work`; `agent-browser upload <selector> <archivo>`), o en T3 con `preview_act` y `upload`.
 
   Después de subirlas y abrir o editar el PR, abrilo y comprobá que las imágenes cargan bien.
 - Si realmente no podés sacarlas (no hay preview y no levanta en local), no lo ocultes: escribí `Capturas: pendientes, porque …` en la descripción y avisale a Franco.
