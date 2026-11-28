@@ -162,7 +162,7 @@ These perceptual minimums mark where reading and tapping start to fail. Meet the
 
 **When a minimum collides with an existing product, the owner decides:**
 - **Rank:** if raising contrast lifts secondary text to primary brightness, offer larger/heavier type at lower contrast or a recorded exception rather than flattening hierarchy.
-- **Product contrast model:** if the repo validates tokens under WCAG 2 or a fixed type scale, preserve token roles and report the APCA gap once per color pair. When a failing pair is a system token used across the product, do not patch it inside your piece by resizing or recoloring its text: that makes your screen drift from its neighbors. Raise the token once and let the owner decide.
+- **Product contrast model:** if the repo validates tokens under WCAG 2 or a fixed type scale, preserve token roles and report the APCA gap once per color pair. While Visual language stays closed, a failing pair that is a system token used across the product is not patched inside your piece by resizing or recoloring its text: that makes your screen drift from its neighbors. Raise the token once and let the owner decide. Once the owner opens it ("don't follow this project's current rules"), the current tokens are input, not law.
 - **Existing identity below a floor:** raise it once as a finding; change it only when opened, and record the exception if kept.
 
 ### Bubble-Level DOM Probe
