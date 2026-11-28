@@ -1,6 +1,6 @@
 ---
 name: remove-animations
-description: Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.
+description: "Audit and remove unnecessary UI animations (keyboard shortcuts, high-frequency surfaces, functional data, purposeless decoration) and clean up orphaned motion code. Edits code strictly to subtract. Use when an app feels slow, over-animated, or needs motion toned down. For adding motion use animate; for micro-interaction polish use emil-design-eng."
 ---
 
 # Removing Animations

@@ -9,25 +9,29 @@
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/emil-design-eng",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Micro-interaction craft for UI components: button press feedback, popover transform-origin, instant subsequent tooltips, clip-path reveals, blur crossfades, and Sonner-style component API defaults. Use only when no narrower skill fits: use visual-cognitive-load for layout/hierarchy/copy/audits, remove-animations to strip motion, animate for single transitions, choreograph for multi-part motion, gestures for drag/swipe, and mobile-native for phone browser fixes."
   },
   "remove-animations": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/remove-animations",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Audit and remove unnecessary UI animations (keyboard shortcuts, high-frequency surfaces, functional data, purposeless decoration) and clean up orphaned motion code. Edits code strictly to subtract. Use when an app feels slow, over-animated, or needs motion toned down. For adding motion use animate; for micro-interaction polish use emil-design-eng."
   },
   "animate": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/animate",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Build a single purposeful UI animation or transition from scratch: decide whether it should animate, choose CSS/WAAPI/Motion, properties, easing, duration, interruptibility, and reduced motion. Use when adding or fixing one element's animation. Not for stripping motion (remove-animations), multi-element sequences (choreograph), drag/swipe physics (gestures), or React ViewTransition API (vercel-react-view-transitions)."
   },
   "choreograph": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/choreograph",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Coordinate multiple elements animating together: role casting, overlap vs. sequence, non-uniform stagger, shared timing families, and mid-flight interruption. Use when building or fixing staggered lists, hero entrances, multi-part icon/panel animations, or AnimatePresence/useAnimate sequences. Not for single-element transitions (animate), stripping excess motion (remove-animations), React ViewTransition (vercel-react-view-transitions), or visual clutter (visual-cognitive-load)."
   },
   "gestures": {
     "repo": "emilkowalski/skills",
@@ -39,19 +43,22 @@
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/mobile-native",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Platform CSS and meta-tag fixes that make a web app feel native on phones: sticky hover, tap highlight flash, 100dvh/100svh, 16px inputs, touch-action: manipulation, overscroll-behavior, notch safe areas, button user-select, theme-color, and real-device checks. Use for phone browser quirks or PWA polish. Not for mobile layout/hierarchy/copy (visual-cognitive-load), drag/sheet physics (gestures), or animations (animate)."
   },
   "break-ui": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/break-ui",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Stress-test a UI component or screen with realistic worst-case data (long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, non-Latin text, emoji) behind a dev-only 'Demo data / Worst case' toggle, then report every break and fix. Use when asked to break, stress-test, or find data edge cases in a UI. Not for visual hierarchy or UX audits (use visual-cognitive-load)."
   },
   "web-design-guidelines": {
     "repo": "vercel-labs/agent-skills",
     "ref": "main",
     "path": "skills/web-design-guidelines",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Static source-code compliance audit for web accessibility, semantic HTML, ARIA, focus-visible rings, form attributes, Intl i18n formatting, image CLS, and React hydration safety. Use only when asked specifically to audit accessibility/ARIA or run a static HTML/React hygiene check. Not for visual design, hierarchy, UX, or copy reviews (use visual-cognitive-load), and never override sentence-case or straight-quote copy rules."
   },
   "vercel-composition-patterns": {
     "repo": "vercel-labs/agent-skills",
@@ -63,7 +70,8 @@
     "repo": "vercel-labs/agent-skills",
     "ref": "main",
     "path": "skills/react-view-transitions",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Implement native browser transitions in React 19.3+ / Next.js App Router using <ViewTransition>, addTransitionType, and view-transition CSS pseudo-elements (shared-element morphs, Suspense reveals, directional hierarchical navigation, list reorder without third-party motion libraries). Use only when the task calls for React's View Transition API. Not for high-frequency internal tabs/routes (see remove-animations), general CSS/Motion animations (animate), or multi-part choreography (choreograph)."
   },
   "grilling": {
     "repo": "mattpocock/skills",
@@ -95,7 +103,8 @@
     "repo": "benjitaylor/skills",
     "ref": "main",
     "path": "stageshow",
-    "license": "sin licencia declarada"
+    "license": "sin licencia declarada",
+    "description": "Build miniature faux product UI as a still illustration or animated cursor demo (app windows, dashboards, phones, terminals, bento tiles) for marketing pages, feature cards, or docs heroes. Use when asked for a mocked product shot, UI illustration, or animated walkthrough. Not for real working app screens or full landing-page layout (use visual-cognitive-load)."
   },
   "diagnosing-bugs": {
     "repo": "mattpocock/skills",

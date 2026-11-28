@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+description: "Static source-code compliance audit for web accessibility, semantic HTML, ARIA, focus-visible rings, form attributes, Intl i18n formatting, image CLS, and React hydration safety. Use only when asked specifically to audit accessibility/ARIA or run a static HTML/React hygiene check. Not for visual design, hierarchy, UX, or copy reviews (use visual-cognitive-load), and never override sentence-case or straight-quote copy rules."
 metadata:
   author: vercel
   version: "1.1.0"

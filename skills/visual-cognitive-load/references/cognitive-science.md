@@ -2,6 +2,8 @@
 
 Consult this reference when justifying design trade-offs, resolving edge cases (dark mode, expert lists, dense dashboards), or grounding audit findings in empirical HCI and cognitive psychology.
 
+**Contents:** [1. Cognitive Load Architecture](#1-cognitive-load-architecture) · [2. Working Memory & Foraging](#2-working-memory-decision-speed--information-foraging) · [3. Perception & Complexity](#3-pre-attentive-perception-fluency--visual-complexity) · [4. Polarity & APCA](#4-polarity-dark-mode--apca-contrast) · [5. Eye-Tracking & MAYA](#5-eye-tracking--maya-aesthetics)
+
 ---
 
 ## 1. Cognitive Load Architecture
@@ -68,7 +70,7 @@ Consult this reference when justifying design trade-offs, resolving edge cases (
 - **Computational Visual Complexity — Rosenholtz et al. (2007); Harper et al. (2009, *ACM TAP*); Tuch et al. (2009–2012); Reinecke et al. (2013, *CHI*); Miniukovich & De Angeli (2014, 2018, *AVI*); Oulasvirta et al. (*Aalto Interface Metrics*, *UIST*):**
   - Visual complexity directly indexes extraneous cognitive load along 3 measurable dimensions (Miniukovich):
     1. **Information Amount:** Element/word count and color variety.
-    2. **Information Organization:** Number of distinct alignment axes (fewer shared edges = lower entropy; backing `gridlines`), symmetry, and whitespace balance.
+    2. **Information Organization:** Number of distinct alignment axes (fewer shared edges = lower entropy), symmetry, and whitespace balance.
     3. **Information Discriminability:** Figure-ground separation, contour congestion, and feature congestion (Rosenholtz).
 
 ---

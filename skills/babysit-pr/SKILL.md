@@ -1,101 +1,67 @@
 ---
 name: babysit-pr
-description: Cuidar un PR mientras lo revisan Bugbot, el preview y los checks. Usala cuando Franco pida vigilar, cuidar o "babysit" un PR, o cuando full-send o full-stop lleguen a ese paso.
+description: Cuida un PR abierto mientras corren Bugbot, el preview de Vercel y los checks, atendiendo hallazgos y rebaseando hasta dejarlo listo. Usala cuando Franco pida vigilar, cuidar o "babysit" un PR, o en ese paso de full-send o full-stop. No para abrir un PR nuevo (file-pr) ni para evaluar si un PR viejo sigue sirviendo (modernize).
 ---
 
 # Babysit PR
 
-En los repos de Franco, Cursor Bugbot revisa cada PR y Vercel arma un preview.
-Ayudan, aunque no siempre tienen razón. Para saber si el repo es de Origin
-(`origin pr`) o de GitHub (`gh pr`), ver `file-pr`.
+Cuida un PR abierto hasta dejarlo listo para mergear, en Origin (`origin pr`) o GitHub (`gh pr`) según la sección **PRs** de las instrucciones globales. En los repos de Franco, Cursor Bugbot revisa cada PR y Vercel arma un preview: ayudan, aunque no siempre tienen razón.
+
+**Listo cuando (sobre el último commit del PR):**
+- Los checks requeridos están en verde, incluido el build y preview de Vercel.
+- Bugbot terminó y cada hallazgo está arreglado o contestado con su razón y resuelto.
+- Ninguna persona pidió cambios sin resolver.
+- Si el cambio se ve: lo miraste en el preview con la cuenta de prueba y la descripción tiene las capturas de antes y después (o explica por qué faltan).
+- La rama está al día con `main` (sin conflictos ni commits nuevos en `main` que toquen estos archivos después del último verde) y el repo marca que se puede mergear (`origin pr requirements <n>` sin bloqueos o `gh pr view <n> --json mergeable`).
+- Si corre dentro de `full-send` o `full-stop`, también se cumple su puerta antes de mergear o entregar.
+
+**Autonomía:** arreglá hallazgos reales, fallas del repo y rebases sobre `main`, contestá y resolvé falsos positivos con `leaving-pr-comments`, y sacá/subí capturas faltantes sin preguntar. Mergear queda reservado a Franco, salvo que corra `full-send` (sección **PRs** de las instrucciones globales). Frená, dejá de vigilar y preguntá si otro PR dejó obsoleto a este (no cierres sin permiso), si el arreglo cambia el alcance o si no podés resolver un bloqueo.
 
 ## Esperar
 
-Nunca escribas tu propio watcher, bucle de polling ni `sleep`. Un solo
-watcher por PR.
+Usá un solo watcher por PR y no escribas bucles de polling ni `sleep`: queman contexto y chocan con los avisos del harness.
 
-Primero atendé lo que ya está: checks, hallazgos de Bugbot y comentarios.
-Después:
+Primero atendé lo que ya está pendiente (checks, hallazgos de Bugbot y comentarios). Después esperá según dónde viva el PR:
 
-- **GitHub en T3:** `watch_pull_request` con la URL del PR y terminá el turno.
-  T3 te despierta cuando falla un check, pasan los requeridos, alguien comenta
-  o revisa, o hay conflicto. Fuera de T3: `gh pr checks <n> --watch`.
-- **Origin:** T3 todavía no reconoce sus PRs (`link_pull_request` y
-  `watch_pull_request` los rechazan), y `origin pr watch` falla con la cuenta
-  de Franco ("sync watch access is restricted"). Corré `origin pr checks <n>
-  --watch` en segundo plano: termina cuando se asientan los checks (Bugbot es
-  uno) y sale 0 si todo pasó. Esperalo con `t3_background_wait` (en Claude
-  Code, el aviso de fin del comando o Monitor). No avisa de comentarios
-  nuevos: cuando termina, leé los hilos.
+- **GitHub en T3:** llamá a `watch_pull_request` con la URL del PR y terminá el turno. T3 te despierta cuando falla un check, pasan los requeridos, alguien comenta o revisa, o aparece un conflicto. Fuera de T3: `gh pr checks <n> --watch`.
+- **Origin:** T3 todavía no reconoce sus PRs (`link_pull_request` y `watch_pull_request` los rechazan), y `origin pr watch` falla con la cuenta de Franco ("sync watch access is restricted"). Corré `origin pr checks <n> --watch` en segundo plano: termina cuando se asientan los checks (Bugbot es uno) y sale 0 si todo pasó. Esperalo con el mecanismo de segundo plano de tu harness (`t3_background_wait` en T3 cuando esté disponible; en Claude Code, el aviso de fin del comando o Monitor; en harnesses con notificación automática, terminá el turno sin polling). No avisa de comentarios nuevos: cuando termina, leé los hilos.
 
 Reglas del watcher:
 
-- **Solo el hilo dueño del PR lo vigila.** Si sos un hijo delegado (un
-  revisor, una ronda de Sol, cualquier `delegate_task`), nunca lo vigiles.
-- **Un aviso es una noticia, no una decisión de merge.** Revisá la puerta vos.
-- **Al entregar, trabarte o preguntar, dejá de vigilar primero**
-  (`unwatch_pull_request`, o cortá el comando que espera los checks). Un hilo vigilado
-  queda en "Working" y no le llega a Franco al inbox. Un merge o un cierre
-  cortan la vigilancia solos.
+- **Solo el hilo dueño del PR lo vigila.** Un hijo delegado (revisor, ronda de `sol-loop`, cualquier `delegate_task`) no vigila el PR, para evitar watchers duplicados e hijos colgados.
+- **Un aviso es una noticia, no una decisión de merge.** Verificá siempre los criterios de "Listo cuando" antes de darlo por cerrado o mergear.
+- **Antes de entregar, trabarte o preguntar, dejá de vigilar** (`unwatch_pull_request`, o cortá el comando que espera los checks). Un hilo vigilado queda en "Working" y no le llega a Franco al inbox. Un merge o un cierre cortan la vigilancia solos.
 - Después de cada push volvé a esperar.
-- Si un aviso no necesita nada, terminá el turno sin mensaje. Nunca escribas
-  "sigo esperando".
+- Si un aviso no requiere acción, terminá el turno sin escribir nada para no ensuciar el hilo con mensajes de "sigo esperando".
 
 ## Leer el PR
 
-- Checks: `origin pr checks <n>` (sale 0 si todo pasó, 1 si algo falló, 8 si
-  sigue corriendo). El log de un job: `--log <job>`. Vercel y Bugbot linkean a
-  su página en `detailsUrl` (`--json name,status,conclusion,detailsUrl`).
-- Hallazgos y comentarios: `origin pr thread list <n> --unresolved --comments`
-  y `origin pr view <n> --comments`. El comentario de Vercel con el link del
-  preview figura como hilo sin resolver: no es un hallazgo.
-- Qué le falta para mergear: `origin pr requirements <n>`. También avisa si
-  está mal apilado o si su rama ya está contenida en otra.
+- **Checks:** `origin pr checks <n>` (sale 0 si todo pasó, 1 si algo falló, 8 si sigue corriendo; `--log <job>` trae el log). En GitHub: `gh pr checks <n>`. Vercel y Bugbot linkean a su página en `detailsUrl` (`--json name,status,conclusion,detailsUrl`).
+- **Hallazgos y comentarios:** `origin pr thread list <n> --unresolved --comments` y `origin pr view <n> --comments` (en GitHub: `gh pr view <n> --comments`). El comentario de Vercel con el link del preview figura en Origin como hilo sin resolver: no es un hallazgo.
+- **Requisitos de merge:** `origin pr requirements <n>` (también avisa si está mal apilado o si la rama ya está contenida en otra). En GitHub: `gh pr view <n> --json mergeable,reviewDecision`.
 
-## Revisiones
+## Revisiones y preview
 
-Actuá solo sobre checks y comentarios más nuevos que tu último push.
-Verificá cada hallazgo de Bugbot contra el código antes de tocar nada. Bugbot
-también deja un resumen con nivel de riesgo en la descripción: si dice
-**High Risk**, leelo entero.
+Actuá solo sobre checks y comentarios más nuevos que tu último push. Verificá cada hallazgo de Bugbot contra el código real antes de tocar nada. Bugbot también deja un resumen con nivel de riesgo en la descripción: si dice **High Risk**, leelo entero.
 
-Arreglá los hallazgos reales y los checks rotos. Distinguí una falla del repo
-de una de infraestructura (Vercel caído, un timeout).
+- Arreglá hallazgos reales y checks rotos del repo; distinguilos de fallas de infraestructura (Vercel caído, timeout).
+- Si un hallazgo es falso o queda fuera de alcance, contestá en su hilo con la razón usando `leaving-pr-comments` y recién después resolvelo (en Origin):
 
-Si un hallazgo es falso o no vale la pena, contestá en su hilo con la razón y
-recién después resolvelo:
+  ```sh
+  origin pr thread reply <cth_…> <n> --body-file <archivo>
+  origin pr thread resolve <cth_…> <n>
+  ```
 
-```
-origin pr thread reply <cth_…> <n> --body-file <archivo>
-origin pr thread resolve <cth_…> <n>
-```
+- **Preview y capturas:** abrí el preview con la cuenta de prueba y comprobá el cambio visualmente. Si cambia algo que se ve, el PR no está listo hasta que su descripción tenga las capturas de antes y después (ver **Capturas** en `file-pr`). Si faltan, sacalas y subilas vos; si de verdad no se pueden sacar, dejá el motivo en la descripción y avisale a Franco al entregar.
+- **Cuidá el alcance:** las revisiones agrandan el PR de a un arreglo barato por vez. Arreglá bugs reales del objetivo pedido y preferí soluciones que borren o achiquen código. Rechazá con la razón por escrito (y anotá como pendiente) tests de más, defensas para casos irrelevantes, compatibilidad extra o micro-optimizaciones.
 
-Todo comentario en nombre de Franco va con `leaving-pr-comments`.
+## Base y cierre
 
-Abrí el preview con la cuenta de prueba y mirá el cambio: es la prueba más
-directa de UI. Si el cambio se ve, el PR no está listo hasta que su
-descripción tenga las capturas de antes y después (cómo sacarlas y subirlas:
-"Capturas" en `file-pr`). Si faltan, sacalas y subilas vos. Si de verdad no
-se pueden sacar, la descripción dice por qué y se lo decís a Franco al
-entregar.
+Vigilá `main` y rebaseá (`--force-with-lease`) cuando quede atrasado. Si `main` cambió mucho y dudás de si el PR sigue teniendo sentido o conviene rehacerlo, pasá a `modernize`.
 
-Mantené el PR del tamaño que pide el objetivo. Las revisiones lo agrandan de a
-un arreglo barato por vez. Arreglá bugs reales del caso pedido. Rechazá el
-resto con la razón por escrito y anotalo como pendiente: tests de más,
-defensas para casos que no importan, compatibilidad extra, mejoras chicas de
-velocidad. Preferí el arreglo que borra o achica código.
+Si otro PR deja a este obsoleto, dejá de vigilar, avisale a Franco y preguntá antes de cerrarlo (salvo autorización previa).
 
-## Base y merge
+Si no cambió nada, no comentes en el PR. Cuando se cumpla "Listo cuando":
 
-Vigilá `main` y hacé rebase cuando haga falta. Antes de decir que está listo,
-fijate vos si quedó atrasado y si tiene las capturas que pide el cambio.
-
-Si otro PR deja a este obsoleto, dejá de vigilar, avisale a Franco y preguntá
-antes de cerrarlo, salvo que te haya autorizado a cerrar.
-
-Si no cambió nada, no comentes. Pará cuando pase la puerta de `full-send`
-sobre el último head. Mergeá solo si Franco lo pidió ("full send"); si no,
-avisá que está listo. Justo antes de mergear: `git fetch` y mirá el PR de
-nuevo. Nunca mergees si está atrasado, si tiene conflictos o si entraron a
-`main` commits que tocan estos archivos después del último verde. En ese caso:
-rebase, push y esperá el verde otra vez.
+- Si Franco no pidió `full-send`: dejá de vigilar y avisá que está listo para mergear.
+- Si corre `full-send`: justo antes de mergear, corré `git fetch` y mirá el PR de nuevo. No mergees si quedó atrasado, tiene conflictos o entraron a `main` commits que tocan estos archivos después del último verde (rompería `main` con código no probado junto); en ese caso, rebaseá, pusheá y esperá el verde otra vez.

@@ -1,95 +1,67 @@
 ---
 name: file-pr
-description: Abrir un PR corto y claro. Usala cuando Franco pida abrir, crear o subir un PR, o cuando full-send o full-stop lleguen a ese paso.
+description: Abre un PR corto y claro en Origin o GitHub, con capturas de antes y después si cambia algo visible. Usala cuando Franco pida abrir, crear o subir un PR, o en el paso de PR de full-send o full-stop. No para vigilar un PR ya abierto (babysit-pr), poner al día uno viejo (modernize) ni comentar en uno (leaving-pr-comments).
 ---
 
 # File PR
 
-## Origin o GitHub
+Abre o actualiza un PR listo para revisar, en Origin (`origin pr`) o GitHub (`gh pr`) según la sección **PRs** de las instrucciones globales.
 
-Fijate quién tiene el repo: `origin repo view --json mirrorStatus`. Si dice
-`no-mirror` u `outbound`, es Origin: usá `origin pr`. Cualquier otra cosa, o
-si `origin` no lo encuentra, es GitHub: usá `gh pr`. Los flags son casi los
-mismos.
+**Terminado cuando:** el PR está abierto (no en draft) sobre la base actualizada y contiene solo el diff de esta tarea; título y descripción están en español humano, pasados por `unslop` (sección **Escribir** de las instrucciones globales) y sin secretos ni datos privados; si cambió algo visible, las capturas están subidas y comprobaste que cargan en el PR; si es GitHub en T3, está vinculado al hilo; y devolviste la URL real del PR.
+
+**Autonomía:** hacé solo el fetch, rebase, actualización de un PR existente en la rama, captura y subida de imágenes a `capturas-pr`, apertura del PR y vinculación en T3. Frená y preguntá si el diff mezcla cambios ajenos que no podés separar con seguridad, si un conflicto de rebase implica decidir producto o arquitectura, o si encontrás datos privados que bloquean publicar. Esta skill nunca mergea el PR.
 
 ## Antes de abrir
 
-Fijate si la rama ya tiene un PR (`origin pr list --head <rama> --json
-number,url` / `gh pr list --head <rama>`). Si existe, actualizalo en vez de
-abrir otro.
-
-`git fetch` y rebase sobre `origin/main`. Revisá el diff contra la base: tiene
-que tener solo lo de esta tarea, sin trabajo de otro agente.
+- Comprobá si la rama ya tiene un PR (`origin pr list --head <rama> --json number,url` o `gh pr list --head <rama>`). Si existe, actualizalo en vez de abrir otro.
+- Corré `git fetch` y rebaseá sobre `origin/<base>` (por defecto `origin/main`).
+- Revisá el diff contra la base: tiene que incluir solo lo de esta tarea, sin trabajo de otro agente.
 
 ## Título
 
-Los PRs se mergean con squash y el título queda como commit en `main`. Seguí
-el estilo del repo: mirá los últimos mergeados (en DashboardM,
-`feat(área): …` en español). Que diga por qué importa, en humano:
+Los PRs se mergean con squash y el título queda como commit en `main`. Seguí el estilo de los últimos PRs mergeados del repo (en DashboardM, `feat(área): …` en español). Que diga por qué importa, en lenguaje cotidiano:
 
-MAL
-
+Mal:
 > ❌ perf(server): negociar permessage-deflate en el websocket
 
-BIEN
-
+Bien:
 > ✅ perf(server): mensajes del websocket 70% más livianos
 
 ## Descripción
 
-Empezá con el problema, como lo contó Franco o como lo vería el equipo, y
-después la solución en una o dos frases. No arranques con la lista de lo que
-tocaste:
+Arrancá con el problema tal como lo contó Franco o como lo vería el equipo, y la solución en una o dos frases. No abras con la lista de archivos o funciones tocadas:
 
-MAL
-
+Mal:
 > ❌ Se sacó el filtro por `owner_id` de `getAgendas` y se agregó `setterScope` en `lib/agendas.js`, `app/agendas/page.js` y el test.
 
-BIEN
-
+Bien:
 > ✅ Los setters veían las agendas de los demás. Ahora cada uno ve solo las suyas.
 
-Después, lo que tengas:
+Después, sumá lo que aplique:
 
-- **Capturas (obligatorio si el cambio se ve):** antes y después, una al lado
-  de la otra. Si no hay "antes" (pantalla o pieza nueva), solo lo que se
-  agregó. Ver "Capturas" abajo.
+- **Capturas (obligatorio si el cambio se ve):** antes y después lado a lado, o solo el después si es una pantalla o pieza nueva. Ver **Capturas** abajo.
 - **Acuerdo:** cada punto de "Cómo sé que está bien" con ✅ o ❌.
 - **Cómo lo probé:** una línea, con el link del preview cuando esté.
 - **Revisión:** la línea de `sol-loop` o la tabla de `council`.
 - **Hilo:** el link del hilo de T3, si lo tenés.
 
-Terminá con quién lo hizo: `Hecho con <modelo> en <harness>.` Sumá los
-subagentes que escribieron parte del cambio, por ejemplo `Hecho con Claude
-Opus 5.5 en Claude Code; GPT-6.1 Sol escribió el arreglo de fechas.` Usá el
-nombre que reporta el harness. Si no lo sabés, nombrá solo el harness, sin
-adivinar el modelo. Si el harness ya pone su propia firma, que quede una sola
-línea de autoría, y que diga el modelo.
+Cerrá con la autoría (sección **PRs** de las instrucciones globales): `Hecho con <modelo> en <harness>.` Sumá los subagentes que escribieron parte del cambio, por ejemplo: `Hecho con Claude Opus 5.5 en Claude Code; GPT-6.2 Sol escribió el arreglo de fechas.` Usá el nombre que reporta el harness; si no lo sabés, nombrá solo el harness sin adivinar el modelo. Si el harness agrega su propia firma, dejá una sola línea de autoría que incluya el modelo.
 
-Antes de abrirlo, revisá título, descripción, citas y adjuntos por secretos y
-datos privados: tokens, teléfonos o emails de leads, montos de clientes.
+Antes de publicar, revisá título, descripción, citas y adjuntos para no filtrar secretos ni datos privados (tokens, teléfonos o emails de leads, montos de clientes).
 
 ## Capturas
 
-Todo PR que cambie algo que alguien ve (una pantalla, un correo, un PDF, un
-widget, un texto) lleva capturas en la descripción. Un PR sin nada visible
-(refactor, backend, scripts) no las lleva: decilo en una línea ("Sin cambios
-visibles").
+Todo PR que cambie algo que alguien ve (pantalla, correo, PDF, widget, texto) lleva capturas en la descripción. Si el PR no cambia nada visible (refactor, backend, scripts), decilo en una línea: `Sin cambios visibles.`
 
 - **Antes:** la pantalla tal como está en producción o en `main`.
 - **Después:** la misma pantalla con el cambio, en local o en el preview del PR.
-- **Sin antes:** si es algo nuevo, solo el después, con una frase de qué es.
-- Mismo encuadre y mismo tamaño en las dos, para que se vea la diferencia. Si
-  importa el móvil, sumá también una a 390 px de ancho.
+- **Sin antes:** si es algo nuevo, solo el después con una frase de qué es.
+- Mismo encuadre y tamaño en ambas para que la diferencia salte a la vista. Si importa el móvil, sumá también una a 390 px de ancho.
 - En tabla de dos columnas:
   `| Antes | Después |` / `|---|---|` / `| ![antes](url) | ![después](url) |`
-- Sacalas con el navegador de T3 (`preview_*`) o con Playwright. Si la
-  pantalla pide login, usá una cuenta de prueba (las instrucciones del proyecto dicen cuál).
-- **Nada privado:** sin teléfonos, emails ni datos de leads o alumnos reales.
-  Usá datos de prueba o tapalos antes de subir.
-- **Cómo subirlas, sin navegador:** las imágenes van a la rama `capturas-pr`
-  del mismo repo, que no comparte historia con el código y nunca se mergea.
-  Desde una carpeta temporal, para no tocar tu checkout:
+- Sacalas con la herramienta de navegador disponible en tu entorno (por ejemplo `preview_*` en T3 o Playwright). Si la pantalla pide login, usá una cuenta de prueba (las instrucciones del repo dicen cuál).
+- **Nada privado:** sin teléfonos, emails ni datos de leads o alumnos reales. Usá datos de prueba o tapalos antes de subir.
+- **Cómo subirlas sin navegador:** las imágenes van a la rama huérfana `capturas-pr` del mismo repo, que no comparte historia con el código y no se mergea. Corré esto desde una carpeta temporal para no tocar tu checkout (usá `pr-<n>` si ya sabés el número, o el nombre de la rama si todavía no creaste el PR):
 
   ```sh
   T=$(mktemp -d); URL=$(git remote get-url origin)
@@ -101,31 +73,23 @@ visibles").
   git -C "$T" push -q origin capturas-pr && git -C "$T" rev-parse HEAD
   ```
 
-  En la descripción, cada imagen con el commit que imprimió el último comando
-  (no el nombre de la rama, así el link no cambia):
-  `https://github.com/<dueño>/<repo>/blob/<commit>/pr-<n>/antes.png?raw=true`.
-  Se ve para cualquiera con acceso al repo, también privado (probado). Pasá
-  las capturas a JPG o achicalas si pesan más de 500 KB. En Origin no está
-  probado: si la imagen no se ve, subila desde el editor web del PR con
-  browser-harness (`DOM.setFileInputFiles` sobre el `input[type=file]`).
-  Comprobá siempre que se ven abriendo el PR.
-- Si no podés sacarlas (no hay preview, no levanta en local), no lo ocultes:
-  poné "Capturas: pendientes, porque …" y avisá a Franco.
+  En la descripción, enlazá cada imagen con el commit que imprimió el último comando (no con el nombre de la rama, así el link no se rompe si después cambia `capturas-pr`):
+  `https://github.com/<dueño>/<repo>/blob/<commit>/pr-<n>/antes.png?raw=true`
+
+  Funciona para cualquiera con acceso al repo, también en repos privados (probado). Pasá las imágenes a JPG o achicalas si pesan más de 500 KB. En Origin este método no está probado: si la imagen no se ve, subila desde el editor web del PR en el `input[type=file]` con el navegador disponible (en T3, `preview_act` con `upload`; en browser-harness, `DOM.setFileInputFiles`).
+
+  Después de subirlas y abrir o editar el PR, abrilo y comprobá que las imágenes cargan bien.
+- Si realmente no podés sacarlas (no hay preview y no levanta en local), no lo ocultes: escribí `Capturas: pendientes, porque …` en la descripción y avisale a Franco.
 
 ## Abrir
 
-Abrí un PR real, no draft, así corre Bugbot:
+Abrí un PR real, no draft, para que corra Bugbot:
 
-- Origin: `origin pr create --title "…" --body-file <archivo> --status open --push`.
-  Sin `--status open` queda en draft.
+- Origin: `origin pr create --title "…" --body-file <archivo> --status open --push` (sin `--status open` queda en draft).
 - GitHub: `gh pr create --title "…" --body-file <archivo>`.
 
-Sacá la URL de `--json url`, nunca la armes a mano. Si el cambio depende de
-otro PR abierto, apilalo (`--stack-on <n>` en Origin) en vez de apuntar a la
-rama del otro.
+Obtené la URL desde la salida del comando (`--json url` o la URL impresa), sin armarla a mano para evitar links rotos si el repo usa Origin o distinto slug. Si el cambio depende de otro PR abierto, apilalo (`--stack-on <n>` en Origin) en vez de apuntar a la rama del otro.
 
-En T3, vinculá el PR al hilo con `link_pull_request`. Si Franco también pidió
-cuidarlo, seguí con `babysit-pr`.
+En T3, vinculá el PR al hilo con `link_pull_request` solo si es de GitHub (T3 rechaza PRs de Origin).
 
-No dejes comentarios aparte salvo que sirvan a lo que pidió Franco. Si hace
-falta uno, usá `leaving-pr-comments`.
+Si Franco también pidió cuidarlo, seguí con `babysit-pr`. No dejes comentarios aparte salvo que aporten a lo que pidió Franco; si hace falta uno, usá `leaving-pr-comments`.

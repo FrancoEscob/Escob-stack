@@ -2,6 +2,8 @@
 
 Load this reference when **Visual language** is open: designing a greenfield screen/product, or running an owner-approved restyle. When Visual language is closed on an existing product, the product's own tokens, components, and signatures govern everything on this page.
 
+**Contents:** [1. Clarity vs. Character](#1-clarity-and-character-are-separate-axes) · [2. Abduction-2 Framing](#2-abduction-2-domain-framing-before-choosing-any-layout) · [3. AI Defaults](#3-ai-defaults-worth-naming-explicitly) · [4. Hierarchy & Container Grammar](#4-hierarchy-container-grammar--separation-craft) · [5. Pre-Delivery Checks](#5-four-pre-delivery-checks-when-visual-language-is-open)
+
 ---
 
 ## 1. Clarity and Character Are Separate Axes

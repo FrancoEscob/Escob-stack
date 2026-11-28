@@ -5,7 +5,10 @@ description: >-
   tables, landings, websites, forms, onboarding). Use when designing a new
   screen or flow, redesigning an existing UI, polishing a specific element,
   auditing a UI for clutter or hierarchy, writing or tightening UI copy, or
-  when a screen feels overwhelming, flat, or AI-generated.
+  when a screen feels overwhelming, flat, or AI-generated. Not for faux
+  marketing UI demos (stageshow), dedicated motion or gesture engineering
+  (animate, remove-animations, choreograph, gestures), or standalone non-UI
+  writing (unslop).
 ---
 
 # Visual Cognitive Load
@@ -83,7 +86,7 @@ Use when creating a screen, flow, or product from scratch.
 
 Use when rethinking or improving a screen, section, or flow that people already use.
 
-1. **Look at the live render before forming opinions (non-negotiable):** capture and visually inspect the real rendered screen at the widths, themes, and input modes people actually meet (emulate touch on phone widths), check full scroll and key states, and run the probe. Code explains the render; **never propose structural redesigns from JSX/CSS alone**. If the local preview is missing env/dependencies or cannot boot, fix the local preview or ask the owner for screenshots before diagnosing or proposing layout changes. If you still cannot see it, make the screenshot your first question and label any structural proposal provisional until you have looked.
+1. **Look at the live render before forming opinions:** capture and visually inspect the real rendered screen at the widths, themes, and input modes people actually meet (emulate touch on phone widths), check full scroll and key states, and run the probe. Code hides visual weight, spacing, and real data density, so do not finalize structural redesigns from JSX/CSS alone: if the local preview is missing env/dependencies or cannot boot, fix it or ask the owner for screenshots before diagnosing or proposing layout changes. If you still cannot see it, make the screenshot your first question and mark any structural proposal provisional until you have looked.
 2. **Inventory & diagnose by layer:** for anything bigger than a single component, list what is on screen (piece, question it answers, form, and unintended echoes) and tag each real finding with its deepest layer and evidence.
 3. **Align with the owner in plain words:** send one concise message with the captures and the findings that matter most (up to ~5), avoiding internal jargon. Ask openly what feels tiring or off, and **what is non-negotiable** (guessing here breaks identities and spatial muscle memory). Propose the 4-part **brief** with recommendations (or match the owner's/repo's agreement format):
    - **Where:** exact piece, section, screen, or flow, and sizes served.
@@ -101,7 +104,7 @@ Use when rethinking or improving a screen, section, or flow that people already 
 Use for a scoped, named refinement (contrast, spacing, alignment, hit targets, state hygiene, chart cleanup on a specific piece).
 
 1. **Inspect and triage in priority order:** look at the rendered piece at the relevant widths/themes, then fix in order: *(1) broken tasks, misleading states, inaccessible paths -> (2) missing loading/empty/error/disabled/permission states -> (3) hierarchy, responsive, and cross-screen pattern drift -> (4) visual/motion polish -> (5) cleanup*.
-2. **Classify drift before editing:** decide whether a flaw is a local defect, a missing shared token, a one-off clone of an existing component, or a conceptual mismatch with neighboring screens. Never replace factual copy or invent claims unasked during a polish pass.
+2. **Classify drift before editing:** decide whether a flaw is a local defect, a missing shared token, a one-off clone of an existing component, or a conceptual mismatch with neighboring screens. Do not replace factual copy or invent claims unasked during a polish pass, because that silently changes product meaning.
 3. **Escalate deeper causes:** if inspecting reveals the real friction sits in Content or Structure, report the evidence and ask whether to open that layer instead of papering over it.
 4. **Keep behavior intact:** run the existing tests that touch the piece before and after; write a new one only if behavior changed.
 
@@ -131,7 +134,7 @@ Use when writing, rewriting, or auditing interface copy, microcopy, or landing-p
 
 Every contract row that a test can check becomes a test before you build, so each promise fails loudly if it is not kept, and the test cannot be bent to fit what got built. Required in Design and Redesign; Polish runs the existing ones.
 
-- **Runner:** use the repo's own E2E harness and its conventions (e.g., the test title starts with the row ID). If there is none, check whether [`e2e`](https://github.com/e2e-inc/e2e) is installed and use it. If not, offer the owner `npx e2e init` (what it adds to the repo, and that it sends anonymous usage data unless `E2E_TELEMETRY_DISABLED=1`); if they decline, use Playwright, or whatever browser automation is at hand. Never skip the tests.
+- **Runner:** use the repo's own E2E harness and its conventions (e.g., the test title starts with the row ID). If there is none, check whether [`e2e`](https://github.com/e2e-inc/e2e) is installed and use it. If not, offer the owner `npx e2e init` (what it adds to the repo, and that it sends anonymous usage data unless `E2E_TELEMETRY_DISABLED=1`); if they decline, use Playwright, or whatever browser automation is at hand. In Design and Redesign, do not skip contract tests; if no runner can reach the screen, mark affected rows `pending` with why and bring it to the owner.
 - **What to write:** exact checks (locators and assertions, no model) for every `e2e` row. For the screen's main task add one or two natural-language checks (`agent.act`/`agent.assert` in `e2e`): *"from this card, tell me what the lead wants and who decides"*. If an agent cannot do it plainly, the screen does not read. Each `On-demand` row's test opens that state and saves a screenshot: that capture is the one you inspect.
 - **Done has three legs:** `e2e` rows green, `eye` rows judged on clean screenshots (hierarchy, focal point, identity), and the probe clean within `--scope`. Passing tests prove it works, not that it reads: an agent can pass every test and still ship slop.
 - **What may stay red: ask "can't, or didn't?"** *Can't:* the cause is out of your reach (missing data, an external service, a decision that is the owner's) and the screen says so honestly (`no data`, never a made-up `0`). Leave it `pending` with what would turn it green. *Didn't:* it was within reach. Fix it, or ask the owner to change that row before delivering. Some rows never ship red, whatever the cause; if one fails out of your reach, stop and bring it to the owner: the screen's main task, a false value shown as true, something that worked before, permissions.
@@ -181,4 +184,11 @@ Read probe output strictly as a **bubble level**: it offloads mechanical checks 
 
 ## Handoffs
 
-This skill owns cognitive diagnosis, alignment, Screen Contract, structure, clarity, data/form/interaction ergonomics, and screen copy. Where these companion skills are installed, hand off specialized passes without duplicating them: brand marks (`make-logo`), reference extraction (`anydesign`), motion choreography (`animate`, `emil-design-eng`), pixel-edge alignment (`gridlines`), stress & touch QA (`break-ui`, `mobile-native`), and standalone long-form writing (`unslop`). E2E is not handed off: it lives in [Contract Tests](#contract-tests).
+This skill owns cognitive diagnosis, alignment, Screen Contract, structure, clarity, data/form/interaction ergonomics, and screen copy. Where these companion skills are installed, hand off specialized passes without duplicating them (and if a companion conflicts with this skill's hierarchy or copy rules, this skill wins):
+
+- **Motion & interaction craft:** strip excess motion (`remove-animations`), build single transitions (`animate`), coordinate multi-part motion (`choreograph`), drag/swipe/sheet physics (`gestures`), React 19 / Next.js native transitions (`vercel-react-view-transitions`), and micro-interaction polish (`emil-design-eng`).
+- **Faux product illustrations & cursor demos:** marketing product shots and animated walkthroughs (`stageshow`).
+- **Stress, touch & code hygiene:** worst-case data stress toggle (`break-ui`), mobile browser/touch feel (`mobile-native`), static HTML/accessibility/focus checklist (`web-design-guidelines`), and React component composition (`vercel-composition-patterns`).
+- **Standalone non-UI writing:** long-form copy, docs, or posts outside screen microcopy (`unslop`).
+
+E2E is not handed off: it lives in [Contract Tests](#contract-tests).

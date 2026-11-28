@@ -1,116 +1,69 @@
 ---
 name: modernize
-description: Poner al día PRs viejos. Usala cuando Franco pida "modernize", rebasear un PR, o revisar qué PRs abiertos siguen sirviendo.
+description: Evalúa si uno o varios PRs viejos siguen teniendo sentido frente al estado actual de main y rebasea los que sí sin perder su intención. Usala cuando Franco pida "modernize", poner al día o rebasear un PR viejo, o hacer triaje de PRs abiertos. No para cuidar un PR recién abierto (babysit-pr) ni para retomar trabajo en curso (takeover).
 ---
 
 # Modernize
 
-Poné al día la idea, no solo la rama. Que el rebase salga limpio no prueba que
-el PR todavía tenga lugar en el producto.
+Poné al día la idea, no solo la rama. Que un rebase salga limpio no prueba que el PR todavía tenga lugar en el producto. Usá Origin (`origin pr`) o GitHub (`gh pr`) según la sección **PRs** de las instrucciones globales.
 
-Para saber si el repo es de Origin (`origin pr`) o de GitHub (`gh pr`), ver
-`file-pr`.
+**Terminado cuando:**
+- **Triaje de varios PRs:** entregaste la lista ordenada (**CLOSE** primero) con el veredicto y la evidencia de cada PR, sin tocar ninguna rama, y frenaste a esperar qué elige Franco.
+- **Un PR evaluado como CLOSE o REWORK:** entregaste el veredicto con evidencia concreta (y en **REWORK**, la reescritura más chica que funcione) sin rebasear, pushear ni cerrar.
+- **Un PR evaluado como MODERNIZE:** la rama está rebaseada sobre la base actual, verificada con `git range-diff` y los checks del repo, pusheada con `--force-with-lease`, y entregaste el reporte con el link del PR.
 
-## Reglas
+**Autonomía:** "modernize" autoriza traer ramas, evaluar en un worktree descartable, rebasear y actualizar la rama del PR con `--force-with-lease` cuando el veredicto es **MODERNIZE**. No autoriza mergear, cerrar, cambiar la base, rehacer (salvo pedido explícito) ni agrandar el alcance. No comentes en el PR salvo que Franco lo pida; si corresponde comentar, usá `leaving-pr-comments`.
 
-- Antes de empezar, traé lo último de `origin`: la rama del PR, `main` y
-  cualquier otra rama relacionada.
-- Los cambios sin commitear de un worktree son de otro. Usá un worktree
-  descartable si el actual está sucio o lo está usando otro agente.
-- "Modernize" autoriza rebasear y actualizar la rama del PR. No autoriza
-  mergear, cerrar, cambiar la base ni agrandar el alcance.
-- Nunca un force push a secas. Actualizá con `--force-with-lease` contra el
-  head que viste antes del rebase.
-- No comentes en el PR salvo que Franco lo pida. Todo comentario en su nombre
-  va con `leaving-pr-comments`.
+## Reglas de seguridad en git
+
+- Traé primero lo último de `origin`: la rama del PR, `main` y cualquier rama relacionada.
+- Los cambios sin commitear de un worktree pertenecen a otra tarea: usá un worktree descartable si el actual está sucio o lo usa otro agente.
+- Actualizá la rama con `--force-with-lease` atado al head que viste antes del rebase (por ejemplo `--force-with-lease=<rama>:<sha-anterior>`), nunca `--force` a secas, para no pisar commits nuevos que hayan entrado mientras trabajabas. Si el lease falla, traé de nuevo y reevaluá.
 
 ## Varios PRs a la vez
 
-Si Franco pide revisar los PRs abiertos de un repo, primero hacé el triaje y
-no toques ninguna rama:
+Si Franco pide revisar los PRs abiertos de un repo, hacé primero el triaje sin tocar ramas:
 
-1. Listalos (`origin pr list --json number,title,headRef,baseRef,createdAt,url`).
-2. Por cada uno, el diagnóstico de abajo, rápido: `origin pr requirements <n>`
-   ya avisa si su rama está contenida en otra o si apunta a la rama de otro PR.
-3. Entregá una lista, un PR por línea: número, título en humano, **MODERNIZE**,
-   **REWORK** o **CLOSE** y la evidencia en una frase. Primero los CLOSE, que
-   son los que más limpian.
-4. Esperá a que Franco elija. Después aplicá este flujo a cada uno que apruebe.
+1. Listalos (`origin pr list --json number,title,headRef,baseRef,createdAt,url` o `gh pr list --json number,title,headRefName,baseRefName,createdAt,url`).
+2. Hacé un diagnóstico rápido de cada uno. En Origin, `origin pr requirements <n>` ya avisa si la rama está contenida en otra o apunta a la rama de otro PR.
+3. Entregá una lista, un PR por línea: número, título en humano, **MODERNIZE**, **REWORK** o **CLOSE** y la evidencia en una frase. Poné primero los **CLOSE**, que son los que más limpian.
+4. Esperá a que Franco elija y aplicá el flujo completo solo a los que apruebe.
 
-## Entender qué buscaba el PR
+## Entender qué buscaba el PR y qué cambió alrededor
 
-Anotá URL, estado, base, rama y repo de origen, head actual, autor, checks y
-estado de la revisión. Leé título, descripción, commits, hilos de revisión
-(incluidos los de Bugbot) y el diff completo (`origin pr view <n> --comments`,
-`origin pr diff <n>`). Escribí en una frase el objetivo más chico y coherente
-que buscaba, antes de juzgar cómo lo hizo.
+Leé el contexto completo del PR (`origin pr view <n> --comments`, `origin pr diff <n>`, hilos de Bugbot y checks; o equivalentes con `gh`). Anotá el head actual, la base real del PR (casi siempre `main`, no la rama local) y el `merge-base` para separar lo que trajo el PR de lo que entró a `main` después. Antes de juzgar la implementación, escribí en una frase el objetivo más chico y coherente que buscaba.
 
-Usá la base real del PR, casi siempre `main`, no la rama local. Anotá el
-merge-base, así podés separar lo que trajo el PR de lo que cambió en `main`
-después.
-
-## Mirar qué cambió alrededor
-
-Revisá los commits que entraron a `main` desde que el PR se separó. Buscá PRs
-mergeados y abiertos cuando el título, los archivos o el comportamiento
-sugieran que otro ya hizo lo mismo o compite con este
-(`origin pr list --state merged --file <ruta>`).
-
-Mirá más allá de las líneas que chocan:
+Revisá los commits que entraron a `main` desde ese `merge-base` y buscá PRs mergeados o abiertos que toquen los mismos archivos o el mismo problema (`origin pr list --state merged --file <ruta>` o `gh pr list --state merged`). Mirá más allá de los conflictos de líneas:
 
 - ¿Ya se resolvió el mismo problema para el equipo?
-- ¿Cambiaron APIs, tipos, tablas, dependencias o los límites entre partes?
-- ¿Ahora los dos lados se hacen cargo de la misma regla?
-- ¿El código que tocaba se borró, se movió o se simplificó a propósito?
-- ¿Mergearlo traería de vuelta algo viejo, o dejaría dos formas de hacer lo
-  mismo?
-- ¿Lo que gana todavía vale lo que cuesta mantenerlo?
+- ¿Cambiaron APIs, tipos, tablas, dependencias o límites entre módulos?
+- ¿Ahora ambos lados aplican la misma regla o dejaría dos formas de hacer lo mismo?
+- ¿El código que tocaba se borró, movió o simplificó a propósito?
+- ¿Lo que aporta todavía vale lo que cuesta mantenerlo?
 
-No digas que un PR está al día solo porque git no marca conflictos.
+## Veredicto antes de pushear
 
-## Elegir qué hacer antes de pushear
+- **MODERNIZE:** el objetivo sigue sirviendo y el enfoque sigue siendo el correcto. Rebaseá, verificá y actualizá la rama.
+- **REWORK:** el objetivo sigue sirviendo, pero un rebase mecánico conservaría una forma equivocada. Explicá la reescritura más chica que funcione y frená antes de pushear (salvo que Franco ya haya pedido rehacerlo).
+- **CLOSE:** otro PR lo reemplazó, quedó obsoleto, va en otra dirección o ya no justifica el costo. Dá evidencia concreta y frená: no rebasees una rama que no sirve ni cierres sin permiso explícito.
 
-- **MODERNIZE:** el objetivo sigue sirviendo y la forma es la correcta.
-  Rebase, conflictos, pruebas y actualizar la rama.
-- **REWORK:** el objetivo sigue sirviendo, pero un rebase mecánico mantendría
-  la forma equivocada. Explicá la reescritura más chica que funcione y frená
-  antes de pushear, salvo que Franco también haya pedido rehacerlo.
-- **CLOSE:** otro lo reemplazó, quedó viejo, va en la dirección equivocada o
-  ya no vale lo que cuesta. Dá evidencia concreta y frená. No rebasees una
-  rama que ya no sirve, y no cierres sin permiso explícito.
+Animate a recomendar **CLOSE**: ni la edad sola es prueba ni el esfuerzo ya invertido justifica mantenerlo vivo.
 
-Animate a recomendar **CLOSE**. La edad sola no es evidencia, y el esfuerzo
-que ya se puso no es razón para mantenerlo vivo.
-
-## Rebasear sin perder la intención
-
-Para **MODERNIZE**:
+## Rebasear sin perder la intención (solo MODERNIZE)
 
 1. Creá una rama local o un worktree descartable en el head anotado del PR.
 2. Rebaseá sus commits sobre la base recién traída.
-3. Resolvé cada conflicto según la intención del PR y las reglas nuevas de
-   `main`. Si un conflicto muestra un desacuerdo de producto o de
-   arquitectura, frená y repensá la decisión en vez de adivinar.
-4. Compará la serie de commits antes y después con `git range-diff` y mirá el
-   diff final. Confirmá que no se perdió nada a propósito y que no volvió nada
-   que `main` ya había sacado.
-5. Corré los checks del repo para la parte tocada. Separá fallas reales de
-   fallas que ya estaban o de infraestructura.
-6. Pusheá con `--force-with-lease` atado al head que viste antes. Si el lease
-   falla, traé de nuevo y reevaluá en vez de pisar trabajo nuevo.
-
-No mergees el PR.
+3. Resolvé cada conflicto respetando la intención del PR y las reglas actuales de `main`. Si un conflicto expone un desacuerdo de producto o arquitectura, frená y consultá en vez de adivinar.
+4. Compará la serie de commits antes y después con `git range-diff` y revisá el diff final para confirmar que no se perdió nada buscado ni volvió código que `main` ya había borrado.
+5. Corré los checks del repo para la parte tocada, separando fallas reales de fallas previas o de infraestructura.
+6. Pusheá con `--force-with-lease` atado al head anotado. Si después Franco quiere cuidarlo hasta el verde, seguí con `babysit-pr`.
 
 ## Reporte
 
-Empezá con **MODERNIZE**, **REWORK** o **CLOSE** y la razón, en español
-llano. Después:
+Arrancá con **MODERNIZE**, **REWORK** o **CLOSE** y la razón. Después:
 
 - qué cambió de importante en `main`;
-- los choques de fondo, o que no encontraste;
-- el resultado del rebase y del push, si los hiciste;
-- los checks que corriste y cómo salieron;
-- lo que falta decidir o hacer, con el link al PR.
-
-Separá lo que viste de lo que opinás. Decí qué no pudiste comprobar en vez de
-inventar confianza.
+- choques de fondo (o confirmar que no hay);
+- resultado del rebase y del push, si se hicieron;
+- checks corridos y resultado (y qué quedó sin comprobar, si algo no pudo correrse);
+- qué falta decidir o hacer, con el link al PR.

@@ -1,6 +1,6 @@
 ---
 name: stageshow
-description: Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs, framed, masked and cropped the way a marketing page, feature card or docs hero needs them. Use whenever someone wants a fake or mocked UI, a product demo or walkthrough animation, a hero or feature-card illustration of an app, a product shot in the style of a polished marketing site, or an animated cursor doing things in an interface, even if they never say "faux UI". React and plain CSS.
+description: "Build miniature faux product UI as a still illustration or animated cursor demo (app windows, dashboards, phones, terminals, bento tiles) for marketing pages, feature cards, or docs heroes. Use when asked for a mocked product shot, UI illustration, or animated walkthrough. Not for real working app screens or full landing-page layout (use visual-cognitive-load)."
 metadata:
   version: 1.1.1
 ---

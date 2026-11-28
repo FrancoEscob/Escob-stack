@@ -3,19 +3,22 @@
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/animate",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "break-ui": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/break-ui",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "choreograph": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/choreograph",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "diagnosing-bugs": {
     "repo": "mattpocock/skills",
@@ -28,7 +31,8 @@
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/emil-design-eng",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "gestures": {
     "repo": "emilkowalski/skills",
@@ -46,13 +50,15 @@
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/mobile-native",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "remove-animations": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/remove-animations",
-    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
   },
   "social-fetch": {
     "repo": "coreyhaines31/makerskills",
@@ -65,7 +71,8 @@
     "repo": "benjitaylor/skills",
     "ref": "main",
     "path": "stageshow",
-    "commit": "299140fafd08df55a9c234e610c3f64af3f45531"
+    "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+    "description_override": true
   },
   "to-questionnaire": {
     "repo": "mattpocock/skills",
@@ -83,13 +90,14 @@
     "repo": "vercel-labs/agent-skills",
     "ref": "main",
     "path": "skills/react-view-transitions",
-    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "description_override": true
   },
   "visual-cognitive-load": {
     "repo": "FrancoEscob/visual-cognitive-load",
     "ref": "v6-pruebas-de-contrato",
     "path": "skill/visual-cognitive-load",
-    "commit": "fb429e945c9798d8bb4e37126f0cdfb4523a77ab"
+    "commit": "b7653e6947fc2d2c819666ed77d63d8281383deb"
   },
   "watch-video": {
     "repo": "coreyhaines31/makerskills",
@@ -102,6 +110,7 @@
     "repo": "vercel-labs/agent-skills",
     "ref": "main",
     "path": "skills/web-design-guidelines",
-    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "description_override": true
   }
 }

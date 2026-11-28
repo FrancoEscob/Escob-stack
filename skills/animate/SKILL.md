@@ -1,6 +1,6 @@
 ---
 name: animate
-description: Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.
+description: "Build a single purposeful UI animation or transition from scratch: decide whether it should animate, choose CSS/WAAPI/Motion, properties, easing, duration, interruptibility, and reduced motion. Use when adding or fixing one element's animation. Not for stripping motion (remove-animations), multi-element sequences (choreograph), drag/swipe physics (gestures), or React ViewTransition API (vercel-react-view-transitions)."
 ---
 
 # Building Animations

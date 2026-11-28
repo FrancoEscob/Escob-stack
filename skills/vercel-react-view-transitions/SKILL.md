@@ -1,6 +1,6 @@
 ---
 name: vercel-react-view-transitions
-description: Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.
+description: "Implement native browser transitions in React 19.3+ / Next.js App Router using <ViewTransition>, addTransitionType, and view-transition CSS pseudo-elements (shared-element morphs, Suspense reveals, directional hierarchical navigation, list reorder without third-party motion libraries). Use only when the task calls for React's View Transition API. Not for high-frequency internal tabs/routes (see remove-animations), general CSS/Motion animations (animate), or multi-part choreography (choreograph)."
 license: MIT
 metadata:
   author: vercel

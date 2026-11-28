@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.
+description: "Micro-interaction craft for UI components: button press feedback, popover transform-origin, instant subsequent tooltips, clip-path reveals, blur crossfades, and Sonner-style component API defaults. Use only when no narrower skill fits: use visual-cognitive-load for layout/hierarchy/copy/audits, remove-animations to strip motion, animate for single transitions, choreograph for multi-part motion, gestures for drag/swipe, and mobile-native for phone browser fixes."
 ---
 
 # Design Engineering

@@ -62,7 +62,7 @@ Es el contrato entre lo que quiero y lo que vas a entregar. Sale de un grilling,
 - En los repos que publican (DashboardM, creatorfounder, casacaoba, alumni-panel), todo cambio de código va por PR, también los chicos. No pushees directo a `main`: es producción. La única excepción es deshacer algo roto en producción.
 - Quién tiene el repo: `origin repo view --json mirrorStatus`. `no-mirror` u `outbound` es Origin (`origin pr`); cualquier otra cosa es GitHub (`gh pr`).
 - Para abrir, cuidar, poner al día y comentar PRs usá `file-pr`, `babysit-pr`, `modernize` y `leaving-pr-comments`.
-- Cada PR dice al final qué modelo y harness lo hizo. Cada comentario tuyo en un PR empieza con "🤖 <modelo> respondiendo en nombre de Franco".
+- Cada PR dice al final qué modelo y harness lo hizo. Cada comentario tuyo en un PR va con el formato de `leaving-pr-comments` ("🤖 <modelo> respondiendo en nombre de Franco").
 - Mergear lo hago yo, salvo que diga "full send". Se mergea en el PR (`origin pr merge` / `gh pr merge`), nunca con un `git merge` local y push.
 
 ## Modelos
