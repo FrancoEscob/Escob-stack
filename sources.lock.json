@@ -1,0 +1,72 @@
+{
+  "animate": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/animate",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "break-ui": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/break-ui",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "choreograph": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/choreograph",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "emil-design-eng": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/emil-design-eng",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "gestures": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/gestures",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "mobile-native": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/mobile-native",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "remove-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/remove-animations",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "unslop": {
+    "local": "~/Projects/skills/unslop",
+    "commit": "cf1bac74b8fc1d08a98df3cb44e60557fd33da69"
+  },
+  "vercel-composition-patterns": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/composition-patterns",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+  },
+  "vercel-react-view-transitions": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/react-view-transitions",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+  },
+  "visual-cognitive-load": {
+    "repo": "FrancoEscob/visual-cognitive-load",
+    "ref": "v6-pruebas-de-contrato",
+    "path": "skill/visual-cognitive-load",
+    "commit": "e07e769aaa7ece50eb5086c1bc7d18cc2dbe9c8e"
+  },
+  "web-design-guidelines": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/web-design-guidelines",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+  }
+}
