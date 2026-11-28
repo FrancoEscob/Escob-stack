@@ -1,57 +1,61 @@
 # SKILLS
 
-Las skills de diseño de interfaces (UX/UI) que uso con agentes de código, juntas y listas para instalar. La principal es `visual-cognitive-load`; las demás suman oficio en temas puntuales sin pisarla. Cómo se combinan está en [SKILL-SET.md](SKILL-SET.md), que es lo que lee el agente.
+Mi pack de skills para agentes de código: las que uso de verdad, en un solo lugar, para Linux y Windows. Lo que no está acá no lo uso.
 
 ## Qué hay
 
-**Principal**
-- `visual-cognitive-load`: diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo, con contrato de pantalla, pruebas E2E por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
+**Forma de trabajar** (propias)
+- `full-send`: hace la tarea de punta a punta, revisada, con PR, y la mergea.
+- `full-stop`: lo mismo, pero frena con el PR listo para que yo decida el merge.
+- `sol-loop`: revisión del cambio por otro modelo, en rondas, hasta que no quedan objeciones.
+- `council`: para cambios grandes, opinan varios modelos y se resuelven los desacuerdos.
+- `takeover`: retoma el trabajo de otro agente o persona y termina el objetivo original.
 
-**Texto**
-- `unslop`: saca las marcas de texto escrito por IA. Propia.
+**PRs** (propias)
+- `file-pr`: abre un PR corto y claro, con capturas de antes y después si algo se ve distinto.
+- `babysit-pr`: cuida el PR abierto (revisión automática, preview, checks) hasta dejarlo listo. No lo da por listo sin capturas.
+- `modernize`: pone al día PRs viejos: primero decide si todavía tienen sentido.
+- `leaving-pr-comments`: cómo comentar en un PR en mi nombre.
 
-**Movimiento** (de [Emil Kowalski](https://github.com/emilkowalski/skills), MIT)
-- `remove-animations`: saca animaciones que sobran en pantallas de uso diario.
-- `animate`: anima solo cuando el movimiento ayuda a entender un cambio.
-- `choreograph`: transiciones de varias partes.
-- `gestures`: paneles y hojas que se arrastran.
-- `vercel-react-view-transitions`: transiciones nativas de React 19 / Next 16 (`<ViewTransition>`). De [Vercel](https://github.com/vercel-labs/agent-skills), MIT.
-
-**Oficio y control de calidad**
-- `emil-design-eng`: detalles de interacción: respuesta al tocar, alineación óptica, elevación. Emil Kowalski, MIT.
-- `mobile-native`: que una web se sienta nativa en el celular. Emil Kowalski, MIT.
-- `break-ui`: pone a prueba la pantalla con datos extremos. Emil Kowalski, MIT.
-- `web-design-guidelines`: foco, teclado, HTML semántico y contraste. Vercel, MIT.
-- `vercel-composition-patterns`: componentes React que no se llenan de props booleanas. Vercel, MIT.
-
-**Decidir antes de construir** (de [Matt Pocock](https://github.com/mattpocock/skills), MIT)
+**Decidir antes de construir** ([Matt Pocock](https://github.com/mattpocock/skills), MIT)
 - `grilling`: entrevista por rondas: todas las preguntas que ya se pueden contestar, numeradas y con recomendación.
 - `grill-me` y `grill-with-docs`: atajos que arrancan `grilling` (la segunda, leyendo antes la documentación del repo).
 - `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
+
+**Diseño de interfaces**
+- `visual-cognitive-load`: la principal. Diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo, con contrato de pantalla, pruebas por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
+- `stageshow`: interfaces falsas que parecen reales (con datos inventados y cursor animado), para mostrar cómo queda algo sin exponer datos. [Benji Taylor](https://github.com/benjitaylor/skills), sin licencia declarada.
+- De [Emil Kowalski](https://github.com/emilkowalski/skills), MIT: `emil-design-eng` (detalles de interacción), `remove-animations` (saca animaciones que sobran), `animate` (anima solo cuando ayuda a entender), `choreograph` (transiciones de varias partes), `gestures` (paneles que se arrastran), `mobile-native` (que se sienta nativa en el celular), `break-ui` (prueba la pantalla con datos extremos).
+- De [Vercel](https://github.com/vercel-labs/agent-skills), MIT: `web-design-guidelines` (foco, teclado, contraste), `vercel-composition-patterns` (componentes React prolijos), `vercel-react-view-transitions` (transiciones nativas de React).
+
+Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
+
+**Texto e información**
+- `unslop`: saca las marcas de texto escrito por IA. Propia.
+- `watch-video`: transcripción y momentos clave de un video (YouTube, Loom, MP4…). [Corey Haines](https://github.com/coreyhaines31/makerskills), MIT.
+- `social-fetch`: trae el contenido de un post a partir del link (X, LinkedIn, Instagram, TikTok, Reddit…). Corey Haines, MIT.
 
 ## Instalar
 
 ```bash
 python3 scripts/install.py           # muestra qué haría
-python3 scripts/install.py --apply   # enlaza cada skill en ~/.claude/skills y ~/.agents/skills
+python3 scripts/install.py --apply   # enlaza cada skill en las carpetas que leen los agentes
 ```
 
 No pisa nada: si una skill ya está instalada de otra forma, avisa y la deja como está.
 
-## Actualizar
+## Actualizar las de terceros
 
 ```bash
 python3 scripts/sync.py            # trae todas desde su fuente
 python3 scripts/sync.py animate    # o solo algunas
 ```
 
-De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. Para sumar una skill, se agrega su fuente a `sources.json` y se corre `sync.py`; para cambiar una de terceros, conviene hacerlo en su fuente o anotar acá por qué se separa.
-
-`visual-cognitive-load` sale hoy de la rama `v6-pruebas-de-contrato`. Cuando pase a `main`, se cambia el `ref` en `sources.json`.
+De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. Las propias no están ahí: viven y se editan en este repo, salvo `visual-cognitive-load`, que tiene su repo propio y se trae desde la rama `v6-pruebas-de-contrato` (cuando pase a `main`, se cambia el `ref`).
 
 ## Licencias
 
-- Emil Kowalski: MIT, texto en `licenses/emilkowalski__skills.txt`.
-- Matt Pocock: MIT, texto en `licenses/mattpocock__skills.txt`.
+- Emil Kowalski, Matt Pocock y Corey Haines: MIT, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
-- `visual-cognitive-load` y `unslop`: propias.
+- Benji Taylor: su repo no declara licencia. Este repo es privado y la uso solo para mí.
+- Las propias: sin licencia, privadas.

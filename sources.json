@@ -5,10 +5,6 @@
     "path": "skill/visual-cognitive-load",
     "license": "propia"
   },
-  "unslop": {
-    "local": "~/Projects/skills/unslop",
-    "license": "propia"
-  },
   "emil-design-eng": {
     "repo": "emilkowalski/skills",
     "ref": "main",
@@ -92,5 +88,23 @@
     "ref": "main",
     "path": "skills/productivity/to-questionnaire",
     "license": "MIT"
+  },
+  "watch-video": {
+    "repo": "coreyhaines31/makerskills",
+    "ref": "main",
+    "path": "skills/watch-video",
+    "license": "MIT"
+  },
+  "social-fetch": {
+    "repo": "coreyhaines31/makerskills",
+    "ref": "main",
+    "path": "skills/social-fetch",
+    "license": "MIT"
+  },
+  "stageshow": {
+    "repo": "benjitaylor/skills",
+    "ref": "main",
+    "path": "stageshow",
+    "license": "sin licencia declarada"
   }
 }

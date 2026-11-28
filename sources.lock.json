@@ -59,6 +59,18 @@
     "path": "skills/remove-animations",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
   },
+  "social-fetch": {
+    "repo": "coreyhaines31/makerskills",
+    "ref": "main",
+    "path": "skills/social-fetch",
+    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc"
+  },
+  "stageshow": {
+    "repo": "benjitaylor/skills",
+    "ref": "main",
+    "path": "stageshow",
+    "commit": "299140fafd08df55a9c234e610c3f64af3f45531"
+  },
   "to-questionnaire": {
     "repo": "mattpocock/skills",
     "ref": "main",
@@ -86,6 +98,12 @@
     "ref": "v6-pruebas-de-contrato",
     "path": "skill/visual-cognitive-load",
     "commit": "fb429e945c9798d8bb4e37126f0cdfb4523a77ab"
+  },
+  "watch-video": {
+    "repo": "coreyhaines31/makerskills",
+    "ref": "main",
+    "path": "skills/watch-video",
+    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc"
   },
   "web-design-guidelines": {
     "repo": "vercel-labs/agent-skills",
