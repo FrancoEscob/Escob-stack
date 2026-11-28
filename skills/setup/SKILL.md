@@ -1,17 +1,17 @@
 ---
 name: setup
-description: Instala o actualiza en esta máquina el pack de skills de Franco y las instrucciones globales de cada agente (Claude Code, Codex, Grok, Gemini/Antigravity), en Linux o Windows. Usala cuando Franco diga "setup", pida instalar o actualizar sus skills, configure una compu o un agente nuevo, o te pase el repo SKILLS.
+description: Instala o actualiza en esta máquina el pack de skills de Franco y las instrucciones globales de cada agente (Claude Code, Codex, Grok, Gemini/Antigravity), en Linux o Windows. Usala cuando Franco diga "setup", pida instalar o actualizar sus skills, configure una compu o un agente nuevo, o te pase el repo Escob-stack.
 ---
 
 # Setup del pack
 
-El repo `SKILLS` (github.com/FrancoEscob/SKILLS, privado) tiene todas las skills de Franco y el bloque de instrucciones que leen todos sus agentes. Instalarlo es dejar a cada agente de esta máquina leyendo exactamente eso: las skills enlazadas desde el repo (una sola copia real, así un `git pull` actualiza a todos) y el bloque común escrito en las instrucciones globales de cada uno.
+El repo `Escob-stack` (github.com/FrancoEscob/Escob-stack, público) tiene todas las skills de Franco y el bloque de instrucciones que leen todos sus agentes. Instalarlo es dejar a cada agente de esta máquina leyendo exactamente eso: las skills enlazadas desde el repo (una sola copia real, así un `git pull` actualiza a todos) y el bloque común escrito en las instrucciones globales de cada uno.
 
 El trabajo mecánico lo hace `scripts/setup.py`. Tu parte es prepararlo, mostrarle a Franco lo que va a pasar en palabras simples, pedirle las dos decisiones que son suyas y comprobar que quedó bien.
 
 ## 1. Tener el repo al día
 
-- Si no está clonado: `git clone https://github.com/FrancoEscob/SKILLS.git ~/Projects/SKILLS` (en Windows, `%USERPROFILE%\Projects\SKILLS`). Si `git` pide credenciales, `gh auth login` primero.
+- Si no está clonado: `git clone https://github.com/FrancoEscob/Escob-stack.git ~/Projects/Escob-stack` (en Windows, `%USERPROFILE%\Projects\Escob-stack`). Si `git` pide credenciales, `gh auth login` primero.
 - Si ya está: `git -C <repo> pull`. Si tiene cambios sin guardar, mostráselos a Franco antes de tocar nada.
 - En Windows, activá el Modo de desarrollador y corré `git config --global core.symlinks true` antes de clonar: algunos repos de proyecto guardan sus skills con enlaces (`.claude/skills/<skill>` apunta a `.agents/skills/<skill>`), y sin eso Git los baja como archivos de texto.
 - Hace falta Python 3 (`python3`, o `py -3` en Windows). Si no está, instalalo con el gestor del sistema (`winget install Python.Python.3` en Windows) o pedile a Franco que lo instale.
@@ -34,7 +34,7 @@ Contale el plan en pocas líneas y preguntale, con tu recomendación:
 ## 5. Comprobar
 
 - En cada carpeta de skills que nombró el script, una skill del pack abre su `SKILL.md` y apunta al repo.
-- Cada archivo de instrucciones tiene el bloque entre `<!-- SKILLS: inicio` y `<!-- SKILLS: fin -->`.
+- Cada archivo de instrucciones tiene el bloque entre `<!-- Escob-stack: inicio` y `<!-- Escob-stack: fin -->`.
 - Volvé a correr `python3 scripts/setup.py`: tiene que decir que no hay nada nuevo para enlazar ni actualizar.
 - El script instala `agent-browser` si falta (necesita Node/npm). Si avisa que los perfiles del agente `work` o `ttshop` no tienen sesión, decile a Franco qué sitios usa cada uno y que inicie sesión una vez con `python3 skills/navegador/scripts/perfil.py login <perfil> <url>` (se abre una ventana visible).
 

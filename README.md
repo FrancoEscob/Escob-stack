@@ -1,4 +1,4 @@
-# SKILLS
+# Escob-stack
 
 Mi pack de skills para agentes de código: las que uso de verdad, en un solo lugar, para Linux y Windows. Lo que no está acá no lo uso.
 

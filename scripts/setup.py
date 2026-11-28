@@ -32,9 +32,10 @@ CARPETAS_VIEJAS = [HOME / ".codex" / "skills", HOME / ".grok" / "skills"]
 # Skills de una herramienta que el pack necesita aunque no estén en él (las nombra global/agentes/<agente>.md).
 SE_QUEDAN = {"grok-build-job-done"}
 
-INICIO = "<!-- SKILLS: inicio. Lo escribe scripts/setup.py del repo SKILLS; editá el repo, no este bloque. -->"
-FIN = "<!-- SKILLS: fin -->"
-MARCAS_VIEJAS = [(re.escape("<!-- skills/GLOBAL.md: inicio"), re.escape("<!-- skills/GLOBAL.md: fin -->"))]
+INICIO = "<!-- Escob-stack: inicio. Lo escribe scripts/setup.py del repo Escob-stack; editá el repo, no este bloque. -->"
+FIN = "<!-- Escob-stack: fin -->"
+MARCAS_VIEJAS = [(re.escape("<!-- skills/GLOBAL.md: inicio"), re.escape("<!-- skills/GLOBAL.md: fin -->")),
+                 (re.escape("<!-- SKILLS: inicio"), re.escape("<!-- SKILLS: fin -->"))]
 
 
 def enlace_correcto(link: Path, destino: Path) -> bool:
