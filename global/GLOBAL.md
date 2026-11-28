@@ -22,7 +22,7 @@ Usá la skill `unslop` antes de mandar cualquier texto que se publique o lea otr
 ## Código
 
 - Lo más simple que cumpla del todo lo que se pide hoy: sin abstracciones, configuraciones ni capas "por si acaso".
-- Crecé de a pasos sobre algo que ya funciona de punta a punta; nunca cambies un producto que anda por complejidad a medio hacer.
+- Crecé de a pasos sobre algo que ya funciona de punta a punta: mantené el producto andando en cada paso, en vez de cambiarlo por complejidad a medio hacer.
 - Antes de escribir algo propio o sumar un paquete, fijate qué ya trae el proyecto y qué dice la documentación de lo que usa.
 - Borrá el código viejo propio en vez de sostenerlo con parches de compatibilidad. Los datos y lo que usan otros (clientes, el equipo, servicios externos) sí se migran con cuidado.
 - Las decisiones de arquitectura, pensadas a largo plazo: nada de parches para salir del paso.

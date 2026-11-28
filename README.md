@@ -58,7 +58,7 @@ python3 scripts/sync.py            # trae todas desde su fuente
 python3 scripts/sync.py animate    # o solo algunas
 ```
 
-De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. Las propias no están ahí: viven y se editan en este repo, salvo `visual-cognitive-load`, que tiene su repo propio y se trae desde la rama `v6-pruebas-de-contrato` (cuando pase a `main`, se cambia el `ref`).
+De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. Las propias no están ahí: viven y se editan en este repo, salvo `visual-cognitive-load`, que tiene su repo propio y se trae desde su `main`.
 
 ## Licencias
 

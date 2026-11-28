@@ -1,7 +1,7 @@
 {
   "visual-cognitive-load": {
     "repo": "FrancoEscob/visual-cognitive-load",
-    "ref": "v6-pruebas-de-contrato",
+    "ref": "main",
     "path": "skill/visual-cognitive-load",
     "license": "propia"
   },
