@@ -78,7 +78,9 @@
     "repo": "mattpocock/skills",
     "ref": "main",
     "path": "skills/productivity/to-questionnaire",
-    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+    "description_override": true,
+    "invocacion_automatica": true
   },
   "vercel-composition-patterns": {
     "repo": "vercel-labs/agent-skills",

@@ -66,6 +66,14 @@ try:
             lines[idx:end] = ["description: " + json.dumps(src["description"], ensure_ascii=False)]
             skill_md.write_text("\n".join(lines))
             entry["description_override"] = True
+        if src.get("invocacion_automatica"):
+            # El autor la dejó solo manual; acá se habilita para que el agente la use sola.
+            skill_md = dest / "SKILL.md"
+            skill_md.write_text("\n".join(l for l in skill_md.read_text().split("\n") if not l.startswith("disable-model-invocation:")))
+            oa = dest / "agents" / "openai.yaml"
+            if oa.exists():
+                oa.write_text(oa.read_text().replace("allow_implicit_invocation: false", "allow_implicit_invocation: true"))
+            entry["invocacion_automatica"] = True
         lock[name] = entry
         print(f"  ✓ {name}  ({(entry.get('commit') or 'sin git')[:7]})")
 finally:

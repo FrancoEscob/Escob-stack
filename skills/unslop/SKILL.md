@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Remove AI writing patterns from prose meant to be read by others (PR descriptions, commit messages, translations, docs, posts, emails, client or team messages) or when asked to clean or de-AI text. Skip for routine chat replies, internal scratch notes, and code; for UI microcopy during screen design, use visual-cognitive-load.
+description: "Remove AI writing patterns from prose meant to be read by others (PR descriptions, commit messages, translations, docs, posts, emails, client or team messages) or when asked to clean or de-AI text. Skip for routine chat replies, internal scratch notes, and code; for UI microcopy during screen design, use visual-cognitive-load. Load it as soon as the request arrives, even before the text is pasted."
 ---
 
 # Unslop

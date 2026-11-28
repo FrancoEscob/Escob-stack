@@ -1,6 +1,6 @@
 ---
 name: choreograph
-description: "Coordinate multiple elements animating together: role casting, overlap vs. sequence, non-uniform stagger, shared timing families, and mid-flight interruption. Use when building or fixing staggered lists, hero entrances, multi-part icon/panel animations, or AnimatePresence/useAnimate sequences. Not for single-element transitions (animate), stripping excess motion (remove-animations), React ViewTransition (vercel-react-view-transitions), or visual clutter (visual-cognitive-load)."
+description: "Coordinate multiple elements animating together: role casting, overlap vs. sequence, non-uniform stagger, shared timing families, and mid-flight interruption. Use when building or fixing staggered lists, hero entrances, multi-part icon/panel animations, or AnimatePresence/useAnimate sequences. Not for single-element transitions (animate), stripping excess motion (remove-animations), React ViewTransition (vercel-react-view-transitions), or visual clutter (visual-cognitive-load). In Spanish: entrada escalonada, en cascada, uno detrás de otro, entrada del hero."
 ---
 
 # Choreographing Motion

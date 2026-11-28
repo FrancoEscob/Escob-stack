@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: Abre un PR corto y claro en Origin o GitHub, con capturas de antes y después si cambia algo visible. Usala cuando Franco pida abrir, crear o subir un PR, o en el paso de PR de full-send o full-stop. No para vigilar un PR ya abierto (babysit-pr), poner al día uno viejo (modernize) ni comentar en uno (leaving-pr-comments).
+description: "Abre un PR corto y claro en Origin o GitHub, con capturas de antes y después si cambia algo visible. Usala cuando Franco pida abrir, crear o subir un PR, o en el paso de PR de full-send o full-stop. No para vigilar un PR ya abierto (babysit-pr), poner al día uno viejo (modernize) ni comentar en uno (leaving-pr-comments). También cuando pida escribir o mejorar la descripción de un PR."
 ---
 
 # File PR

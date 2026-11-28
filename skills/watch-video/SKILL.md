@@ -1,6 +1,6 @@
 ---
 name: watch-video
-description: "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, X/IG/TikTok video, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
+description: "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, Instagram reels, TikToks and X videos, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
 metadata:
   version: 0.3.1
 ---

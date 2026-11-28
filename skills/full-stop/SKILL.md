@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Lleva un cambio de punta a punta (Acuerdo, implementación, prueba, revisión, PR y babysit) pero frena con el PR listo para que Franco decida el merge. Usala si Franco dice "full stop", incluso al final de un mensaje como énfasis; si dice "full send", usá full-send.
+description: "Lleva un cambio de punta a punta (Acuerdo, implementación, prueba, revisión, PR y babysit) pero frena con el PR listo para que Franco decida el merge. Usala si Franco dice \"full stop\", incluso al final de un mensaje como énfasis; si dice \"full send\", usá full-send. Casi siempre llega al final del mensaje (\"… Full stop.\"): leé esta skill antes de explorar el repo."
 ---
 
 # Full stop

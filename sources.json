@@ -31,7 +31,7 @@
     "ref": "main",
     "path": "skills/choreograph",
     "license": "MIT",
-    "description": "Coordinate multiple elements animating together: role casting, overlap vs. sequence, non-uniform stagger, shared timing families, and mid-flight interruption. Use when building or fixing staggered lists, hero entrances, multi-part icon/panel animations, or AnimatePresence/useAnimate sequences. Not for single-element transitions (animate), stripping excess motion (remove-animations), React ViewTransition (vercel-react-view-transitions), or visual clutter (visual-cognitive-load)."
+    "description": "Coordinate multiple elements animating together: role casting, overlap vs. sequence, non-uniform stagger, shared timing families, and mid-flight interruption. Use when building or fixing staggered lists, hero entrances, multi-part icon/panel animations, or AnimatePresence/useAnimate sequences. Not for single-element transitions (animate), stripping excess motion (remove-animations), React ViewTransition (vercel-react-view-transitions), or visual clutter (visual-cognitive-load). In Spanish: entrada escalonada, en cascada, uno detrás de otro, entrada del hero."
   },
   "gestures": {
     "repo": "emilkowalski/skills",
@@ -83,28 +83,30 @@
     "repo": "mattpocock/skills",
     "ref": "main",
     "path": "skills/productivity/to-questionnaire",
-    "license": "MIT"
+    "license": "MIT",
+    "invocacion_automatica": true,
+    "description": "Turn a decision Franco can't answer alone into a Markdown questionnaire for someone else (accountant, closer, client, a teammate) to fill in. Use when he asks to build a questionnaire, to have someone fill something in, or to turn a decision into questions for another person. Not for questions to Franco himself (grilling) or a regular document."
   },
   "watch-video": {
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/watch-video",
     "license": "MIT",
-    "description": "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, X/IG/TikTok video, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
+    "description": "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, Instagram reels, TikToks and X videos, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
   },
   "social-fetch": {
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/social-fetch",
     "license": "MIT",
-    "description": "Fetch a social media post or thread by URL (X, LinkedIn, Instagram, TikTok, Bluesky, Reddit, Mastodon, Threads, Hacker News) and return normalized author, text, engagement, and media data. Use when asked to read, pull, or cite a social post. For what is said or shown inside a video, use watch-video."
+    "description": "Fetch the text, author, engagement and media links of a social post or thread by URL (X, LinkedIn, Instagram, TikTok, Bluesky, Reddit, Mastodon, Threads, Hacker News). Use when asked to read, pull, or cite a post. Not for what a reel, TikTok or other video says or shows: use watch-video for that."
   },
   "stageshow": {
     "repo": "benjitaylor/skills",
     "ref": "main",
     "path": "stageshow",
     "license": "sin licencia declarada",
-    "description": "Build miniature faux product UI as a still illustration or animated cursor demo (app windows, dashboards, phones, terminals, bento tiles) for marketing pages, feature cards, or docs heroes. Use when asked for a mocked product shot, UI illustration, or animated walkthrough. Not for real working app screens or full landing-page layout (use visual-cognitive-load).",
+    "description": "Mockups and faux product UI (maqueta, captura falsa del producto, demo animada con cursor): a still illustration or an animated cursor walkthrough of app windows, dashboards, phones or terminals for marketing pages, feature cards or docs heroes. Not for real working app screens or full landing-page layout (use visual-cognitive-load).",
     "redistribuir": false
   },
   "diagnosing-bugs": {

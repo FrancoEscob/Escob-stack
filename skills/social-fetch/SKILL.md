@@ -1,6 +1,6 @@
 ---
 name: social-fetch
-description: "Fetch a social media post or thread by URL (X, LinkedIn, Instagram, TikTok, Bluesky, Reddit, Mastodon, Threads, Hacker News) and return normalized author, text, engagement, and media data. Use when asked to read, pull, or cite a social post. For what is said or shown inside a video, use watch-video."
+description: "Fetch the text, author, engagement and media links of a social post or thread by URL (X, LinkedIn, Instagram, TikTok, Bluesky, Reddit, Mastodon, Threads, Hacker News). Use when asked to read, pull, or cite a post. Not for what a reel, TikTok or other video says or shows: use watch-video for that."
 metadata:
   version: 0.1.4
 ---
