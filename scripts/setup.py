@@ -130,7 +130,7 @@ def main():
             elif link.exists():
                 choques.append(nombre)
                 if hacer and a.archivar:
-                    mover_al_archivo(link, f"{base.relative_to(HOME)}".replace(os.sep, "_"))
+                    mover_al_archivo(link, str(base.relative_to(HOME)).replace(os.sep, "_").lstrip("."))
                     enlazar(link, destino)
             else:
                 nuevas.append(nombre)
@@ -155,7 +155,7 @@ def main():
         print(f"{base}: {len(sobran)} → {', '.join(sobran)}")
         if hacer and a.archivar:
             for n in sobran:
-                mover_al_archivo(base / n, f"{base.relative_to(HOME)}".replace(os.sep, "_"))
+                mover_al_archivo(base / n, str(base.relative_to(HOME)).replace(os.sep, "_").lstrip("."))
     if not a.archivar:
         print("(no se tocan; con --aplicar --archivar se mueven a", ARCHIVO, ")")
 

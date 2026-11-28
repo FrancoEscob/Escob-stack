@@ -13,6 +13,7 @@ El trabajo mecánico lo hace `scripts/setup.py`. Tu parte es prepararlo, mostrar
 
 - Si no está clonado: `git clone https://github.com/FrancoEscob/SKILLS.git ~/Projects/SKILLS` (en Windows, `%USERPROFILE%\Projects\SKILLS`). Si `git` pide credenciales, `gh auth login` primero.
 - Si ya está: `git -C <repo> pull`. Si tiene cambios sin guardar, mostráselos a Franco antes de tocar nada.
+- En Windows, activá el Modo de desarrollador y corré `git config --global core.symlinks true` antes de clonar: algunos repos de proyecto guardan sus skills con enlaces (`.claude/skills/<skill>` apunta a `.agents/skills/<skill>`), y sin eso Git los baja como archivos de texto.
 - Hace falta Python 3 (`python3`, o `py -3` en Windows). Si no está, instalalo con el gestor del sistema (`winget install Python.Python.3` en Windows) o pedile a Franco que lo instale.
 
 ## 2. Ver el plan
