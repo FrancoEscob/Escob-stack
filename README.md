@@ -4,6 +4,9 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 
 ## Qué hay
 
+**Instalar este pack**
+- `setup`: instala o actualiza el pack y las instrucciones globales en una máquina. Propia.
+
 **Forma de trabajar** (propias)
 - `full-send`: hace la tarea de punta a punta, revisada, con PR, y la mergea.
 - `full-stop`: lo mismo, pero frena con el PR listo para que yo decida el merge.
@@ -41,14 +44,13 @@ Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
 - `watch-video`: transcripción y momentos clave de un video (YouTube, Loom, MP4…). [Corey Haines](https://github.com/coreyhaines31/makerskills), MIT.
 - `social-fetch`: trae el contenido de un post a partir del link (X, LinkedIn, Instagram, TikTok, Reddit…). Corey Haines, MIT.
 
-## Instalar
+## Instalar o actualizar en una máquina
 
-```bash
-python3 scripts/install.py           # muestra qué haría
-python3 scripts/install.py --apply   # enlaza cada skill en las carpetas que leen los agentes
-```
+Clonar el repo y pedirle a cualquier agente: "seguí la skill `setup` de este repo" (`skills/setup/SKILL.md`). Detecta qué agentes hay (Claude Code, Codex, Grok, Gemini/Antigravity), enlaza las skills en la carpeta que lee cada uno y escribe el bloque común de instrucciones en las globales de cada agente. Funciona en Linux y Windows.
 
-No pisa nada: si una skill ya está instalada de otra forma, avisa y la deja como está.
+A mano: `python3 scripts/setup.py` muestra el plan sin tocar nada; `--aplicar` lo hace. Archivar las skills que no son del pack (`--archivar`) y sacar texto viejo de las instrucciones (`--limpiar`) son opcionales y nunca borran: todo queda en `~/.skills-archivo/<fecha>/`.
+
+Las instrucciones globales viven en `global/`: `GLOBAL.md` es el bloque común y `agentes/<agente>.md` lo propio de cada uno.
 
 ## Actualizar las de terceros
 
