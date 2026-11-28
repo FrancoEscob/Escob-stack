@@ -22,6 +22,12 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 - `grill-me` y `grill-with-docs`: atajos que arrancan `grilling` (la segunda, leyendo antes la documentación del repo).
 - `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
 
+**Investigar y depurar**
+- `diagnosing-bugs`: método para encontrar la causa de un bug que nadie diagnosticó todavía. [Matt Pocock](https://github.com/mattpocock/skills), MIT; acá solo cambia la descripción, para que no se use cuando la causa ya se conoce.
+- `research`: investiga documentación, APIs, productos o normas en fuentes oficiales y deja lo encontrado en un archivo. Adaptada de la de Matt Pocock después de auditar 25 usos reales.
+
+Revisar código no tiene skill a propósito: la de Matt se probó contra las alternativas y perdió, y además tapaba el `/code-review` que trae Claude Code. A mano: `/code-review` en Claude Code o `codex review --base <commit>`. En los flujos de trabajo revisa `sol-loop`.
+
 **Diseño de interfaces**
 - `visual-cognitive-load`: la principal. Diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo, con contrato de pantalla, pruebas por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
 - `stageshow`: interfaces falsas que parecen reales (con datos inventados y cursor animado), para mostrar cómo queda algo sin exponer datos. [Benji Taylor](https://github.com/benjitaylor/skills), sin licencia declarada.

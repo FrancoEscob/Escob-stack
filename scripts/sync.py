@@ -54,6 +54,18 @@ try:
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git", "*.zip", "node_modules"))
+        if src.get("description"):
+            # Solo cambia cuándo se activa: el cuerpo sigue llegando de la fuente.
+            skill_md = dest / "SKILL.md"
+            text = skill_md.read_text()
+            lines = text.split("\n")
+            idx = next(i for i, l in enumerate(lines) if l.startswith("description:"))
+            end = idx + 1
+            while end < len(lines) and lines[end].startswith((" ", "\t")):
+                end += 1
+            lines[idx:end] = ["description: " + json.dumps(src["description"], ensure_ascii=False)]
+            skill_md.write_text("\n".join(lines))
+            entry["description_override"] = True
         lock[name] = entry
         print(f"  ✓ {name}  ({(entry.get('commit') or 'sin git')[:7]})")
 finally:

@@ -17,6 +17,13 @@
     "path": "skills/choreograph",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
   },
+  "diagnosing-bugs": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/engineering/diagnosing-bugs",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+    "description_override": true
+  },
   "emil-design-eng": {
     "repo": "emilkowalski/skills",
     "ref": "main",

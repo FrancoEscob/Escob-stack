@@ -106,5 +106,12 @@
     "ref": "main",
     "path": "stageshow",
     "license": "sin licencia declarada"
+  },
+  "diagnosing-bugs": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/engineering/diagnosing-bugs",
+    "license": "MIT",
+    "description": "Diagnosis loop for hard bugs and performance regressions whose cause nobody has found yet. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow and the cause is unknown. When the cause is already identified (a review or another agent found it), skip this: write the failing test and fix it."
   }
 }
