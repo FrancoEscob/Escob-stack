@@ -36,18 +36,6 @@
     "path": "skills/gestures",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
   },
-  "grill-me": {
-    "repo": "mattpocock/skills",
-    "ref": "main",
-    "path": "skills/productivity/grill-me",
-    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
-  },
-  "grill-with-docs": {
-    "repo": "mattpocock/skills",
-    "ref": "main",
-    "path": "skills/engineering/grill-with-docs",
-    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
-  },
   "grilling": {
     "repo": "mattpocock/skills",
     "ref": "main",
@@ -70,7 +58,8 @@
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/social-fetch",
-    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc"
+    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc",
+    "description_override": true
   },
   "stageshow": {
     "repo": "benjitaylor/skills",
@@ -83,10 +72,6 @@
     "ref": "main",
     "path": "skills/productivity/to-questionnaire",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
-  },
-  "unslop": {
-    "local": "~/Projects/skills/unslop",
-    "commit": "cf1bac74b8fc1d08a98df3cb44e60557fd33da69"
   },
   "vercel-composition-patterns": {
     "repo": "vercel-labs/agent-skills",
@@ -110,7 +95,8 @@
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/watch-video",
-    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc"
+    "commit": "402942cc80d7cf8d51b500e431f9177e4b7160bc",
+    "description_override": true
   },
   "web-design-guidelines": {
     "repo": "vercel-labs/agent-skills",

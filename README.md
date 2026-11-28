@@ -22,7 +22,6 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 
 **Decidir antes de construir** ([Matt Pocock](https://github.com/mattpocock/skills), MIT)
 - `grilling`: entrevista por rondas: todas las preguntas que ya se pueden contestar, numeradas y con recomendación.
-- `grill-me` y `grill-with-docs`: atajos que arrancan `grilling` (la segunda, leyendo antes la documentación del repo).
 - `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
 
 **Investigar y depurar**

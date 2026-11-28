@@ -1,6 +1,6 @@
 ---
 name: watch-video
-description: When you want to extract content from a video — YouTube, Loom, Vimeo, Riverside, Zoom recording, local MP4, X/IG video, anything yt-dlp supports. Three depth modes user picks per invocation — transcript (just words, fast/free), visual (transcript + ffmpeg frame extraction + Claude vision pass on key moments), multimodal (Gemini native video ingestion if $GEMINI_API_KEY set, else dense Claude vision). Uses local Whisper for transcription (MLX-Whisper on Apple Silicon, faster-whisper elsewhere), falls back to platform-provided transcripts when available (Loom, Riverside, YouTube auto-subs). Saves to ~/Documents/videos/<source>-<slug>-<date>/ and optionally captures summary to second-brain raw/ as call-/meeting-/note-. Triggers on "/watch-video <url>," "watch this video," "transcribe this loom," "analyze this video," "summarize this recording," "key moments from this," "what happened in this video." For a post's text and engagement, use social-fetch.
+description: "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, X/IG/TikTok video, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
 metadata:
   version: 0.3.1
 ---

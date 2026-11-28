@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: "Diagnosis loop for hard bugs and performance regressions whose cause nobody has found yet. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow and the cause is unknown. When the cause is already identified (a review or another agent found it), skip this: write the failing test and fix it."
+description: "Diagnosis loop for hard bugs and performance regressions whose root cause is not obvious yet. Use when asked to diagnose or debug a failure, or when something is broken, throwing, failing, or slow and reading the error does not reveal why. Skip when the cause is already identified (by a review, error, or another agent): write a failing test and fix it directly."
 ---
 
 # Diagnosing Bugs

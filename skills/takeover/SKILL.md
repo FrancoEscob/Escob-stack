@@ -1,33 +1,34 @@
 ---
 name: takeover
-description: Usala si Franco pide "take over", "takeover" o "retomá" un hilo, rama, worktree o PR de otro agente o persona.
+description: Retoma un hilo, rama, worktree o PR de otro agente o persona desde la fuente real para terminar el objetivo original sin heredar errores ni suposiciones. Usala cuando Franco pida "take over", "takeover" o "retomar" trabajo ajeno; si solo pide poner al día o rebasear PRs viejos, usá modernize.
 ---
 
 # Takeover
 
-Te hacés cargo de terminar el objetivo original. No defiendas lo que hizo el
-otro agente solo porque ya está hecho.
+Te hacés cargo de terminar el objetivo original (con las correcciones que Franco haya hecho después), no de defender lo que hizo el otro agente solo porque ya está escrito.
 
-Leé la fuente vos mismo. En T3, leé el hilo con `t3_thread_read` (y los hijos
-que importen); nunca le pidas a Franco que lo pegue. Si es un PR, leé
-descripción, hilos de revisión y checks (`origin pr view <n> --comments`,
-`origin pr thread list <n> --comments`, `origin pr checks <n>`; en GitHub, con
-`gh`). Leé también las
-correcciones que Franco le hizo después. Llevá el traspaso al código real:
-rama, último commit, worktree y cambios sin commitear. Lo que dice el hilo es
-contexto, no prueba.
+## 1. Leer la fuente y verificar estado
 
-Antes de seguir: `git fetch` y fijate si `main` u otro hilo ya resolvió lo
-mismo. Si ya está resuelto, decilo y no sigas.
+Leé la fuente vos mismo; lo que dice el hilo es contexto, no prueba.
 
-Seguí sobre la rama original si está sana. Si no, empezá una nueva desde
-`origin/main` y traé lo que sirva. No pises trabajo ajeno sin commitear ni
-cambies la rama del otro sin permiso. Si es de una persona, mantené su autoría
-en git y nombrala en el reporte.
+- **Hilo en T3:** leé el hilo y los hijos que importen con `t3_thread_read` en vez de pedirle a Franco que pegue el historial.
+- **PR:** comprobá si el repo es Origin o GitHub según **PRs** en las instrucciones globales y leé descripción, hilos de revisión y checks (`origin pr view <n> --comments`, `origin pr thread list <n> --comments`, `origin pr checks <n>`; en GitHub, los equivalentes de `gh pr`).
+- **Código real:** verificá rama, último commit, worktree y cambios sin commitear.
 
-Comprobá vos el fallo original y el flujo real. Un test verde con mocks no
-prueba lo que ve el equipo. Decí qué quedó sin comprobar.
+Antes de editar nada: `git fetch` y fijate si `main` u otro PR o hilo ya resolvió lo mismo. Si ya está resuelto, decilo y frená. Si las correcciones de Franco dejaron el objetivo ambiguo o contradictorio, preguntale antes de tocar código.
 
-Si Franco también dijo "full send" o "full stop", seguí con esa skill.
+## 2. Rama, worktree y autoría
 
-Reportá qué heredaste, qué cambiaste, cómo lo comprobaste y qué falta decidir.
+- Si la rama es de otro agente terminado y está sana, seguí sobre ella. Si está rota o desviada de fondo, empezá una rama nueva desde `origin/main` y traé solo lo que sirva.
+- Si hay cambios sin commitear en un worktree activo, o la rama pertenece a una persona o a otro agente en curso, no pises ni reescribas su rama sin permiso: trabajá en una rama o worktree propio. Si el trabajo es de una persona, mantené su autoría en git y nombrala en el reporte.
+- Si el traspaso cae sobre un PR viejo o desactualizado respecto de `main`, evaluá si sigue teniendo sentido con `modernize`.
+
+## 3. Comprobar y seguir
+
+Comprobá vos el fallo original y el flujo real en vez de dar por buenas pruebas del hilo anterior: un test verde con mocks no prueba lo que ve el equipo.
+
+Si Franco también pidió `full-send` o `full-stop`, seguí con esa skill usando lo reconstruido como base del Acuerdo.
+
+## Reporte
+
+Cerrá con qué heredaste (y qué descartaste o corregiste), qué cambiaste, cómo lo comprobaste (y qué quedó sin comprobar) y qué falta decidir.

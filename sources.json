@@ -71,18 +71,6 @@
     "path": "skills/productivity/grilling",
     "license": "MIT"
   },
-  "grill-me": {
-    "repo": "mattpocock/skills",
-    "ref": "main",
-    "path": "skills/productivity/grill-me",
-    "license": "MIT"
-  },
-  "grill-with-docs": {
-    "repo": "mattpocock/skills",
-    "ref": "main",
-    "path": "skills/engineering/grill-with-docs",
-    "license": "MIT"
-  },
   "to-questionnaire": {
     "repo": "mattpocock/skills",
     "ref": "main",
@@ -93,13 +81,15 @@
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/watch-video",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Extract transcript, visual key moments, or multimodal analysis from a video (YouTube, Loom, Vimeo, Riverside, Zoom, X/IG/TikTok video, or local MP4/MOV). Use when asked to watch, transcribe, summarize, or find key moments in a video. For a social post's text and engagement without analyzing video content, use social-fetch."
   },
   "social-fetch": {
     "repo": "coreyhaines31/makerskills",
     "ref": "main",
     "path": "skills/social-fetch",
-    "license": "MIT"
+    "license": "MIT",
+    "description": "Fetch a social media post or thread by URL (X, LinkedIn, Instagram, TikTok, Bluesky, Reddit, Mastodon, Threads, Hacker News) and return normalized author, text, engagement, and media data. Use when asked to read, pull, or cite a social post. For what is said or shown inside a video, use watch-video."
   },
   "stageshow": {
     "repo": "benjitaylor/skills",
@@ -112,6 +102,6 @@
     "ref": "main",
     "path": "skills/engineering/diagnosing-bugs",
     "license": "MIT",
-    "description": "Diagnosis loop for hard bugs and performance regressions whose cause nobody has found yet. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow and the cause is unknown. When the cause is already identified (a review or another agent found it), skip this: write the failing test and fix it."
+    "description": "Diagnosis loop for hard bugs and performance regressions whose root cause is not obvious yet. Use when asked to diagnose or debug a failure, or when something is broken, throwing, failing, or slow and reading the error does not reveal why. Skip when the cause is already identified (by a review, error, or another agent): write a failing test and fix it directly."
   }
 }

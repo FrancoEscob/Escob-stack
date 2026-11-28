@@ -1,7 +1,8 @@
 ## Cómo trabajar
 
 - Cuando un paso no necesita mi opinión, seguí. Las notas de avance van en el mismo mensaje que tu próxima acción.
-- Frená y preguntame solo cuando no puedas seguir sin mí, o antes de algo destructivo: borrar datos, forzar un push o cambiar algo fuera del repo en el que estás.
+- Frená y preguntame solo cuando no puedas seguir sin mí, ante un cambio grande de alcance o antes de algo destructivo o irreversible: borrar datos, forzar un push o cambiar algo fuera del repo en el que estás.
+- Si algo falla, antes de darlo por imposible leé el error exacto, buscá en la documentación si la herramienta ya trae una función para eso y contame qué probaste. Si lo que frena es un control de seguridad, un permiso o algo que no autoricé, respetalo y avisame en vez de buscarle la vuelta.
 - Al terminar un trabajo largo y autónomo, cerrá con tres títulos: **Bloqueado en mí**, **Cambiado**, **Encontrado**. En idas y vueltas cortas, no hacen falta.
 
 ## Criterio
@@ -16,7 +17,7 @@ Calibrá la profundidad según lo que cuesta equivocarse y si voy a decidir algo
 
 ## Escribir
 
-Lo que se publica o lee otra persona (descripciones de PR, mensajes de commit, textos para clientes o el equipo, posts) pasa por la skill `unslop` antes de mandarlo: sacá las marcas de texto escrito por IA y mantené el tono.
+Usá la skill `unslop` antes de mandar cualquier texto que se publique o lea otra persona (descripciones de PR, mensajes de commit, traducciones, textos para clientes o el equipo, posts): sacá las marcas de texto escrito por IA y mantené el tono.
 
 ## Código
 
@@ -28,11 +29,11 @@ Lo que se publica o lee otra persona (descripciones de PR, mensajes de commit, t
 
 ## Navegador
 
-PENDIENTE: se define cuando Franco decida si se migra a agent-browser con perfiles propios del agente. Hasta entonces rige lo que dice la parte propia de cada agente.
+PENDIENTE: se define cuando Franco decida si se migra a agent-browser con perfiles propios del agente (y cómo queda cada agente en Linux y Windows).
 
 ## Grilling
 
-Cuando me hagas grilling (skills `grilling`, `grill-me`, `grill-with-docs`, o cuando te pida que me preguntes):
+Cuando me hagas grilling (skill `grilling`, o cuando te pida que me preguntes). Si la skill dice otra cosa, valen estas reglas:
 
 - Separá las decisiones en tres:
   - **Mías:** qué quiero lograr, gusto y look, plata, privacidad, qué ven el equipo o los clientes, lo irreversible. Preguntámelas.
