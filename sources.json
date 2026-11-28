@@ -1,16 +1,96 @@
 {
-  "visual-cognitive-load": { "repo": "FrancoEscob/visual-cognitive-load", "ref": "v6-pruebas-de-contrato", "path": "skill/visual-cognitive-load", "license": "propia" },
-  "unslop": { "local": "~/Projects/skills/unslop", "license": "propia" },
-
-  "emil-design-eng": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/emil-design-eng", "license": "MIT" },
-  "remove-animations": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/remove-animations", "license": "MIT" },
-  "animate": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/animate", "license": "MIT" },
-  "choreograph": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/choreograph", "license": "MIT" },
-  "gestures": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/gestures", "license": "MIT" },
-  "mobile-native": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/mobile-native", "license": "MIT" },
-  "break-ui": { "repo": "emilkowalski/skills", "ref": "main", "path": "skills/break-ui", "license": "MIT" },
-
-  "web-design-guidelines": { "repo": "vercel-labs/agent-skills", "ref": "main", "path": "skills/web-design-guidelines", "license": "MIT" },
-  "vercel-composition-patterns": { "repo": "vercel-labs/agent-skills", "ref": "main", "path": "skills/composition-patterns", "license": "MIT" },
-  "vercel-react-view-transitions": { "repo": "vercel-labs/agent-skills", "ref": "main", "path": "skills/react-view-transitions", "license": "MIT" }
+  "visual-cognitive-load": {
+    "repo": "FrancoEscob/visual-cognitive-load",
+    "ref": "v6-pruebas-de-contrato",
+    "path": "skill/visual-cognitive-load",
+    "license": "propia"
+  },
+  "unslop": {
+    "local": "~/Projects/skills/unslop",
+    "license": "propia"
+  },
+  "emil-design-eng": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/emil-design-eng",
+    "license": "MIT"
+  },
+  "remove-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/remove-animations",
+    "license": "MIT"
+  },
+  "animate": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/animate",
+    "license": "MIT"
+  },
+  "choreograph": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/choreograph",
+    "license": "MIT"
+  },
+  "gestures": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/gestures",
+    "license": "MIT"
+  },
+  "mobile-native": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/mobile-native",
+    "license": "MIT"
+  },
+  "break-ui": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/break-ui",
+    "license": "MIT"
+  },
+  "web-design-guidelines": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/web-design-guidelines",
+    "license": "MIT"
+  },
+  "vercel-composition-patterns": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/composition-patterns",
+    "license": "MIT"
+  },
+  "vercel-react-view-transitions": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/react-view-transitions",
+    "license": "MIT"
+  },
+  "grilling": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/grilling",
+    "license": "MIT"
+  },
+  "grill-me": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/grill-me",
+    "license": "MIT"
+  },
+  "grill-with-docs": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/engineering/grill-with-docs",
+    "license": "MIT"
+  },
+  "to-questionnaire": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/to-questionnaire",
+    "license": "MIT"
+  }
 }

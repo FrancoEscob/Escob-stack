@@ -29,6 +29,24 @@
     "path": "skills/gestures",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
   },
+  "grill-me": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/grill-me",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  },
+  "grill-with-docs": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/engineering/grill-with-docs",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  },
+  "grilling": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/grilling",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  },
   "mobile-native": {
     "repo": "emilkowalski/skills",
     "ref": "main",
@@ -40,6 +58,12 @@
     "ref": "main",
     "path": "skills/remove-animations",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "to-questionnaire": {
+    "repo": "mattpocock/skills",
+    "ref": "main",
+    "path": "skills/productivity/to-questionnaire",
+    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
   },
   "unslop": {
     "local": "~/Projects/skills/unslop",

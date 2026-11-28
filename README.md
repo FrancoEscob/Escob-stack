@@ -24,6 +24,11 @@ Las skills de diseño de interfaces (UX/UI) que uso con agentes de código, junt
 - `web-design-guidelines`: foco, teclado, HTML semántico y contraste. Vercel, MIT.
 - `vercel-composition-patterns`: componentes React que no se llenan de props booleanas. Vercel, MIT.
 
+**Decidir antes de construir** (de [Matt Pocock](https://github.com/mattpocock/skills), MIT)
+- `grilling`: entrevista por rondas: todas las preguntas que ya se pueden contestar, numeradas y con recomendación.
+- `grill-me` y `grill-with-docs`: atajos que arrancan `grilling` (la segunda, leyendo antes la documentación del repo).
+- `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
+
 ## Instalar
 
 ```bash
@@ -47,5 +52,6 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 ## Licencias
 
 - Emil Kowalski: MIT, texto en `licenses/emilkowalski__skills.txt`.
+- Matt Pocock: MIT, texto en `licenses/mattpocock__skills.txt`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - `visual-cognitive-load` y `unslop`: propias.
