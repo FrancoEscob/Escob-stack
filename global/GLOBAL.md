@@ -42,7 +42,7 @@ La máquina la comparten varios agentes e hilos a la vez, y ya se congeló por f
 - Si `pesado` o `ram-ok` salen con error, no lo fuerces: esperá o avisá a quien te delegó. Sin esos comandos (Windows), mirá la memoria libre a mano con el mismo criterio.
 - Mientras iterás, lint y tests solo de los archivos que tocaste; el repo entero, una vez al final.
 - Al terminar, dejá la máquina como la encontraste: apagá tus servidores, navegadores (también `agent-browser close`), contenedores y bases descartables (Docker siempre con `--rm`), y borrá los worktrees y ramas locales que creaste y ya no se usan. Si tienen cambios sin publicar, no los borres: avisá. Cerrá por pid o por puerto, nunca con `pkill -f`. Comprobá con `ps`, `docker ps -a` y `git worktree list` que no quedó nada tuyo.
-- `huerfanos` lista lo que quedó olvidado (procesos viejos, contenedores, worktrees, disco) sin borrar nada.
+- `huerfanos` lista lo que quedó olvidado (procesos viejos, contenedores, worktrees, disco) sin borrar nada. Limpiar lo olvidado no necesita mi permiso, aunque no lo hayas creado vos: contenedores parados (sin sus volúmenes) y worktrees sin cambios sin commitear ni actividad en los últimos 2 días (`git worktree remove`, la rama queda). Lo que tenga cambios sin guardar o esté en uso, no lo toques: avisá.
 
 ## Grilling
 
