@@ -33,6 +33,17 @@ Usá la skill `unslop` antes de mandar cualquier texto que se publique o lea otr
 - Para todo lo demás, `agent-browser` con la skill `navegador`: maneja su propio navegador invisible, así nunca toca mis ventanas, y funciona igual en Linux y Windows. Los sitios donde estoy logueado se usan con una copia de los perfiles del agente (`work` o `ttshop`), una por tarea.
 - Si un sitio pide iniciar sesión, no lo hagas vos ni me pidas la contraseña: decime qué sitio y qué perfil, y lo hago una vez.
 
+## Recursos de la máquina
+
+La máquina la comparten varios agentes e hilos a la vez, y ya se congeló por falta de RAM. Lo que levantes lo cuidás y lo apagás vos.
+
+- Antes de un comando pesado que termina solo (build, lint o tests del repo entero, `check:sql`, capturas), corrélo con `pesado <GB> <comando>`: espera su turno en un candado compartido, comprueba la RAM y le pone un tope de memoria. 4 GB para lint y tests, 6 para build.
+- Antes de algo que queda corriendo (servidor de desarrollo, navegador, Docker), `ram-ok <GB>`. Un solo servidor y un solo navegador tuyos a la vez.
+- Si `pesado` o `ram-ok` salen con error, no lo fuerces: esperá o avisá a quien te delegó. Sin esos comandos (Windows), mirá la memoria libre a mano con el mismo criterio.
+- Mientras iterás, lint y tests solo de los archivos que tocaste; el repo entero, una vez al final.
+- Al terminar, dejá la máquina como la encontraste: apagá tus servidores, navegadores (también `agent-browser close`), contenedores y bases descartables (Docker siempre con `--rm`), y borrá los worktrees y ramas locales que creaste y ya no se usan. Si tienen cambios sin publicar, no los borres: avisá. Cerrá por pid o por puerto, nunca con `pkill -f`. Comprobá con `ps`, `docker ps -a` y `git worktree list` que no quedó nada tuyo.
+- `huerfanos` lista lo que quedó olvidado (procesos viejos, contenedores, worktrees, disco) sin borrar nada.
+
 ## Grilling
 
 Cuando me hagas grilling (skill `grilling`, o cuando te pida que me preguntes). Si la skill dice otra cosa, valen estas reglas:

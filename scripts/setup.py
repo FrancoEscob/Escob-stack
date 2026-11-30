@@ -194,6 +194,22 @@ def main():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(contenido, encoding="utf-8")
 
+    print("\n== Comandos del pack (bin/)")
+    if platform.system() == "Windows":
+        print("Windows: ram-ok, pesado y huerfanos son de Linux; los agentes miran la memoria a mano.")
+    else:
+        destino_bin = HOME / ".local" / "bin"
+        for exe in sorted((ROOT / "bin").iterdir()):
+            link = destino_bin / exe.name
+            if enlace_correcto(link, exe):
+                continue
+            print(f"{link} → {exe}" + ("" if hacer else " (con --aplicar)"))
+            if hacer:
+                destino_bin.mkdir(parents=True, exist_ok=True)
+                if link.exists() or link.is_symlink():
+                    mover_al_archivo(link, "bin")
+                enlazar(link, exe)
+
     print("\n== Programas que usan las skills")
     import subprocess
     ab = shutil.which("agent-browser")

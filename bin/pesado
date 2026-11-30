@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Uso: pesado <GB_necesarios> <comando...>
+# Para comandos pesados que terminan solos (build, lint o tests del repo entero, check:sql, capturas).
+# 1) Espera el candado compartido: uno a la vez en toda la máquina, entre todos los agentes e hilos.
+# 2) Con el candado tomado, comprueba que haya RAM (ram-ok). Si no hay, sale con error sin correr nada.
+# 3) Corre el comando con un tope de memoria: si se pasa, muere ese comando y no la PC.
+# Variables: PESADO_LOCK (candado, por defecto /tmp/dashboard-pesado.lock), PESADO_TOPE (por defecto 8G).
+# No sirve para servidores que quedan corriendo (next dev): para esos, ram-ok antes y apagarlos al terminar.
+set -u
+if [ $# -lt 2 ]; then echo "Uso: pesado <GB> <comando...>" >&2; exit 2; fi
+need=$1; shift
+lock=${PESADO_LOCK:-/tmp/dashboard-pesado.lock}
+tope=${PESADO_TOPE:-8G}
+exec 9>"$lock"
+if ! flock -n 9; then echo "pesado: otro agente está corriendo algo pesado; espero el candado ($lock)..." >&2; flock 9; fi
+ram-ok "$need" || exit 1
+if command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope --quiet -p MemoryMax=64M true >/dev/null 2>&1; then
+  systemd-run --user --scope --quiet -p MemoryMax="$tope" -p MemorySwapMax=0 "$@"
+else
+  "$@"
+fi

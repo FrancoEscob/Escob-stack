@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Uso: ram-ok [GB_necesarios=4] [minutos_max_espera=10]
+# Antes de un comando pesado (next dev, build, lint del repo entero, tests grandes, navegador).
+# Sale 0 si hay RAM disponible; si no, espera a que se libere; si no se libera, sale 1 con aviso.
+need=${1:-4}; wait_min=${2:-10}
+deadline=$(( $(date +%s) + wait_min*60 ))
+while :; do
+  avail_kb=$(awk '/MemAvailable/ {print $2}' /proc/meminfo)
+  swap_free_kb=$(awk '/SwapFree/ {print $2}' /proc/meminfo)
+  avail_gb=$(( avail_kb / 1024 / 1024 ))
+  if [ "$avail_kb" -ge $(( need*1024*1024 )) ] && [ "$swap_free_kb" -ge $(( 1024*1024 )) ]; then
+    echo "ram-ok: ${avail_gb} GB disponibles (pediste ${need}). Adelante."; exit 0
+  fi
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "ram-ok: NO HAY RAM. ${avail_gb} GB disponibles, swap libre $((swap_free_kb/1024)) MB; pediste ${need} GB. No corras el comando: avisá al orquestador y esperá." >&2
+    ps -eo rss,args --sort=-rss | head -6 | awk '{printf "  %d MB  ", $1/1024; $1=""; print substr($0,1,100)}' >&2
+    exit 1
+  fi
+  echo "ram-ok: ${avail_gb} GB disponibles, espero a tener ${need}..." >&2
+  sleep 20
+done

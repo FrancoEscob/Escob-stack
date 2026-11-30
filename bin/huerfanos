@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Uso: huerfanos [horas=6]
+# Lista (no borra nada) lo que suelen dejar olvidado los agentes: servidores y navegadores que llevan
+# horas corriendo, contenedores de Docker, worktrees de git y espacio en disco. Para revisar y decidir.
+horas=${1:-6}; seg=$((horas*3600))
+echo "== Procesos de más de ${horas} h (servidores, navegadores headless, tests)"
+ps -eo pid,etimes,rss,args --sort=-rss | awk -v s="$seg" 'NR>1 && $2>s && ($0 ~ /next-server|next dev|vite|headless|agent-browser|playwright|chrome-headless|node --test|pnpm (dev|check)/) {printf "  pid %s · %d h · %d MB · %s\n", $1, $2/3600, $3/1024, substr($0, index($0,$4), 110)}'
+echo; echo "== Contenedores de Docker"
+if command -v docker >/dev/null 2>&1; then docker ps -a --format '  {{.Names}} · {{.Status}} · {{.Image}}' 2>/dev/null || echo "  (no pude leer docker)"; else echo "  (docker no está instalado)"; fi
+echo; echo "== Worktrees de git (repos en ~/Projects y ~/WORK, y ~/.t3/worktrees)"
+for g in $(find ~/Projects ~/WORK -maxdepth 4 -name .git \( -type d -o -type f \) 2>/dev/null | sed 's#/.git$##' | sort -u); do
+  git -C "$g" worktree list --porcelain 2>/dev/null | awk '/^worktree /{print $2}' | tail -n +2 | while read -r wt; do
+    [ -d "$wt" ] || { echo "  [huérfano: carpeta borrada] $wt (repo $g; limpiar con git -C $g worktree prune)"; continue; }
+    sucio=$(git -C "$wt" status --porcelain 2>/dev/null | wc -l)
+    rama=$(git -C "$wt" rev-parse --abbrev-ref HEAD 2>/dev/null)
+    sinpush=$(git -C "$wt" log --oneline @{u}.. 2>/dev/null | wc -l)
+    [ "$(git -C "$wt" rev-parse --abbrev-ref @{u} 2>/dev/null)" ] || sinpush="sin remoto"
+    dias=$(( ( $(date +%s) - $(git -C "$wt" log -1 --format=%ct 2>/dev/null || date +%s) ) / 86400 ))
+    tam=$(du -sh "$wt" 2>/dev/null | cut -f1)
+    echo "  $wt · $rama · último commit hace ${dias} d · ${tam} · cambios sin commitear: ${sucio} · commits sin publicar: ${sinpush}"
+  done
+done
+echo; echo "== Disco"
+df -h ~ | tail -1 | awk '{print "  "$4" libres de "$2" ("$5" usado)"}'
