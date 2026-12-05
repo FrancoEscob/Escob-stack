@@ -2,13 +2,14 @@
 name: visual-cognitive-load
 description: >-
   Cognitive-load design for user interfaces and screen copy (SaaS, dashboards,
-  tables, landings, websites, forms, onboarding). Use when designing a new
-  screen or flow, redesigning an existing UI, polishing a specific element,
-  auditing a UI for clutter or hierarchy, writing or tightening UI copy, or
-  when a screen feels overwhelming, flat, or AI-generated. Not for faux
-  marketing UI demos (stageshow), dedicated motion or gesture engineering
-  (animate, remove-animations, choreograph, gestures), or standalone non-UI
-  writing (unslop).
+  tables, charts, KPI grids, landings, websites, forms, onboarding). Use when
+  designing a new screen or flow, redesigning, editing, or refactoring existing
+  UI components (charts, KPI cards, tables, filter bars, modals, mobile or
+  dark-mode layouts), polishing a specific element, auditing a UI for clutter or
+  hierarchy, writing or tightening UI copy, or when a screen feels overwhelming,
+  flat, or AI-generated. Not for faux marketing UI demos (stageshow), dedicated
+  motion or gesture engineering (animate, remove-animations, choreograph,
+  gestures), or standalone non-UI writing (unslop).
 ---
 
 # Visual Cognitive Load
