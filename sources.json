@@ -53,6 +53,59 @@
     "license": "MIT",
     "description": "Stress-test a UI component or screen with realistic worst-case data (long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, non-Latin text, emoji) behind a dev-only 'Demo data / Worst case' toggle, then report every break and fix. Use when asked to break, stress-test, or find data edge cases in a UI. Not for visual hierarchy or UX audits (use visual-cognitive-load)."
   },
+  "fix-layout-shift": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/fix-layout-shift",
+    "license": "MIT",
+    "description": "Find and fix every layout shift (CLS) in a web app — content jumping on load (fonts, images, async data), buttons shifting before click, tabular number jitter, and post-interaction shifts — on slow network at mobile and desktop widths, with before/after verification. Part of Emil's Polish workflow alongside break-ui, mobile-native, review-animations, and emil-design-eng."
+  },
+  "review-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/review-animations",
+    "license": "MIT"
+  },
+  "animation-performance": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/animation-performance",
+    "license": "MIT",
+    "description": "Diagnose and fix janky, choppy, or frame-dropping web animations: enforce composite-only properties, keep motion off the main thread, and fix will-change/GPU layer misuse. Use when an animation stutters or drops frames. For choosing easing/duration use animate; to strip excess motion use remove-animations."
+  },
+  "learn-taste": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/learn-taste",
+    "license": "MIT"
+  },
+  "extract-taste": {
+    "repo": "ibelick/skills",
+    "ref": "main",
+    "path": "skills/extract-taste",
+    "license": "MIT",
+    "description": "Extract concrete visual taste from any reference (website URL, image, video, screenshot, or app) into measured tokens (palette, fonts, type scale, borders, grain, timing), 3-6 numeric rules, and a live code canvas under taste/. Use when studying or capturing a visual reference or building in the aesthetic territory of a reference. Combine with visual-cognitive-load so hierarchy and legibility always hold."
+  },
+  "create-design-md": {
+    "repo": "ibelick/skills",
+    "ref": "main",
+    "path": "skills/create-design-md",
+    "license": "MIT",
+    "description": "Create or update an evidence-based DESIGN.md documenting an existing product or site's real design language (tokens, typography, surfaces, rules) without promoting accidental implementation bugs into design decisions. Use when codifying an approved visual system into persistent agent context."
+  },
+  "better-ui": {
+    "repo": "jakubkrehel/skills",
+    "ref": "main",
+    "path": "skills/better-ui",
+    "license": "MIT",
+    "description": "Exact optical and surface craft values once structure and interaction are sound: concentric border radii (outer = inner + padding), optical alignment nudges for icons/arrows/buttons, layered neutral shadows, subtle hairline outlines, and consistent icon strokes/states. Companion to visual-cognitive-load (which owns hierarchy, cognitive load, copy, and audits) and emil-design-eng (which owns micro-interaction motion)."
+  },
+  "good-mcp-server": {
+    "repo": "glassray/good-mcp-server",
+    "ref": "main",
+    "path": ".",
+    "license": "MIT"
+  },
   "web-design-guidelines": {
     "repo": "vercel-labs/agent-skills",
     "ref": "main",

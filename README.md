@@ -24,16 +24,19 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 - `grilling`: entrevista por rondas: todas las preguntas que ya se pueden contestar, numeradas y con recomendación.
 - `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
 
-**Investigar y depurar**
+**Investigar, depurar y MCP**
 - `diagnosing-bugs`: método para encontrar la causa de un bug que nadie diagnosticó todavía. [Matt Pocock](https://github.com/mattpocock/skills), MIT; acá solo cambia la descripción, para que no se use cuando la causa ya se conoce.
 - `research`: investiga documentación, APIs, productos o normas en fuentes oficiales y deja lo encontrado en un archivo. Adaptada de la de Matt Pocock después de auditar 25 usos reales.
+- `good-mcp-server`: audita, corrige y prueba servidores MCP contra 22 criterios (instrucciones, vocabulario, anotaciones, seguridad, errores, pruebas con agentes frescos). [Glassray](https://github.com/glassray/good-mcp-server), MIT.
 
 Revisar código no tiene skill a propósito: la de Matt se probó contra las alternativas y perdió, y además tapaba el `/code-review` que trae Claude Code. A mano: `/code-review` en Claude Code o `codex review --base <commit>`. En los flujos de trabajo revisa `sol-loop`.
 
 **Diseño de interfaces**
 - `visual-cognitive-load`: la principal. Diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo, con contrato de pantalla, pruebas por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
 - `stageshow`: interfaces falsas que parecen reales (con datos inventados y cursor animado), para mostrar cómo queda algo sin exponer datos. [Benji Taylor](https://github.com/benjitaylor/skills), sin licencia declarada.
-- De [Emil Kowalski](https://github.com/emilkowalski/skills), MIT: `emil-design-eng` (detalles de interacción), `remove-animations` (saca animaciones que sobran), `animate` (anima solo cuando ayuda a entender), `choreograph` (transiciones de varias partes), `gestures` (paneles que se arrastran), `mobile-native` (que se sienta nativa en el celular), `break-ui` (prueba la pantalla con datos extremos).
+- De [Emil Kowalski](https://github.com/emilkowalski/skills), MIT: `emil-design-eng` (detalles de interacción), `remove-animations` (saca animaciones que sobran), `animate` (anima solo cuando ayuda a entender), `choreograph` (transiciones de varias partes), `gestures` (paneles que se arrastran), `animation-performance` (diagnóstico de frames/compositor), `review-animations` (revisión estricta de movimiento), `mobile-native` (que se sienta nativa en el celular), `break-ui` (prueba la pantalla con datos extremos), `fix-layout-shift` (encuentra y corrige saltos CLS en red lenta e interacción), `learn-taste` (convierte correcciones de diseño de una sesión en reglas permanentes).
+- De [Julien Thibeaut / ibelick](https://github.com/ibelick/skills), MIT: `extract-taste` (mide cualquier referencia visual — URL, imagen, video — en tokens, reglas numéricas y canvas vivo en código), `create-design-md` (documenta el sistema visual real de un producto en `DESIGN.md`).
+- De [Jakub Krehel](https://github.com/jakubkrehel/skills), MIT: `better-ui` (valores ópticos exactos para superficies, radios concéntricos, sombras e iconos).
 - De [Vercel](https://github.com/vercel-labs/agent-skills), MIT: `web-design-guidelines` (foco, teclado, contraste), `vercel-composition-patterns` (componentes React prolijos), `vercel-react-view-transitions` (transiciones nativas de React).
 
 Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
@@ -65,7 +68,7 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 
 ## Licencias
 
-- Emil Kowalski, Matt Pocock y Corey Haines: MIT, textos en `licenses/`.
+- Emil Kowalski, Matt Pocock, Corey Haines, Julien Thibeaut (ibelick), Jakub Krehel y Glassray: MIT, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - Benji Taylor (`stageshow`): su repo no declara licencia, así que no se incluye acá: `setup` la baja de su repo al instalar.
 - Las propias: sin licencia, privadas.

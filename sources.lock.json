@@ -6,6 +6,20 @@
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
   },
+  "animation-performance": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/animation-performance",
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "description_override": true
+  },
+  "better-ui": {
+    "repo": "jakubkrehel/skills",
+    "ref": "main",
+    "path": "skills/better-ui",
+    "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+    "description_override": true
+  },
   "break-ui": {
     "repo": "emilkowalski/skills",
     "ref": "main",
@@ -18,6 +32,13 @@
     "ref": "main",
     "path": "skills/choreograph",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "create-design-md": {
+    "repo": "ibelick/skills",
+    "ref": "main",
+    "path": "skills/create-design-md",
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
     "description_override": true
   },
   "diagnosing-bugs": {
@@ -34,17 +55,43 @@
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
   },
+  "extract-taste": {
+    "repo": "ibelick/skills",
+    "ref": "main",
+    "path": "skills/extract-taste",
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+    "description_override": true
+  },
+  "fix-layout-shift": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/fix-layout-shift",
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "description_override": true
+  },
   "gestures": {
     "repo": "emilkowalski/skills",
     "ref": "main",
     "path": "skills/gestures",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
   },
+  "good-mcp-server": {
+    "repo": "glassray/good-mcp-server",
+    "ref": "main",
+    "path": ".",
+    "commit": "23e1fde1326abdb5ab2b4cba677d6a14093c78f0"
+  },
   "grilling": {
     "repo": "mattpocock/skills",
     "ref": "main",
     "path": "skills/productivity/grilling",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  },
+  "learn-taste": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/learn-taste",
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   "mobile-native": {
     "repo": "emilkowalski/skills",
@@ -59,6 +106,12 @@
     "path": "skills/remove-animations",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
+  },
+  "review-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/review-animations",
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   "social-fetch": {
     "repo": "coreyhaines31/makerskills",
