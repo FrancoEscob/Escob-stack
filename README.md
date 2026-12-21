@@ -10,8 +10,8 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 **Forma de trabajar** (propias)
 - `full-send`: hace la tarea de punta a punta, revisada, con PR, y la mergea.
 - `full-stop`: lo mismo, pero frena con el PR listo para que yo decida el merge.
-- `sol-loop`: revisión del cambio por otro modelo, en rondas, hasta que no quedan objeciones.
-- `council`: para cambios grandes, opinan varios modelos y se resuelven los desacuerdos.
+- `review-loop`: revisión del cambio por otra instancia de Claude Opus, en dos rondas como mucho, hasta que no quedan objeciones.
+- `council`: para cambios grandes, opinan tres revisores independientes con encargos distintos y se resuelven los desacuerdos.
 - `takeover`: retoma el trabajo de otro agente o persona y termina el objetivo original.
 
 **PRs** (propias)
@@ -21,7 +21,7 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 - `leaving-pr-comments`: cómo comentar en un PR en mi nombre.
 
 **Decidir antes de construir** ([Matt Pocock](https://github.com/mattpocock/skills), MIT)
-- `grilling`: entrevista por rondas: todas las preguntas que ya se pueden contestar, numeradas y con recomendación.
+- `grilling`: entrevista por rondas de hasta 5 preguntas, con recomendación, que termina en un Acuerdo. Adaptada.
 - `to-questionnaire`: cuando una decisión la tiene que contestar otra persona, la convierte en un cuestionario.
 
 **Investigar, depurar y MCP**
@@ -29,12 +29,12 @@ Mi pack de skills para agentes de código: las que uso de verdad, en un solo lug
 - `research`: investiga documentación, APIs, productos o normas en fuentes oficiales y deja lo encontrado en un archivo. Adaptada de la de Matt Pocock después de auditar 25 usos reales.
 - `good-mcp-server`: audita, corrige y prueba servidores MCP contra 22 criterios (instrucciones, vocabulario, anotaciones, seguridad, errores, pruebas con agentes frescos). [Glassray](https://github.com/glassray/good-mcp-server), MIT.
 
-Revisar código no tiene skill a propósito: la de Matt se probó contra las alternativas y perdió, y además tapaba el `/code-review` que trae Claude Code. A mano: `/code-review` en Claude Code o `codex review --base <commit>`. En los flujos de trabajo revisa `sol-loop`.
+Revisar código no tiene skill a propósito: la de Matt se probó contra las alternativas y perdió, y además tapaba el `/code-review` que trae Claude Code. A mano: `/code-review` en Claude Code. En los flujos de trabajo revisa `review-loop`.
 
 **Diseño de interfaces**
 - `visual-cognitive-load`: la principal. Diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo, con contrato de pantalla, pruebas por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
 - `stageshow`: interfaces falsas que parecen reales (con datos inventados y cursor animado), para mostrar cómo queda algo sin exponer datos. [Benji Taylor](https://github.com/benjitaylor/skills), sin licencia declarada.
-- De [Emil Kowalski](https://github.com/emilkowalski/skills), MIT: `emil-design-eng` (detalles de interacción), `remove-animations` (saca animaciones que sobran), `animate` (anima solo cuando ayuda a entender), `choreograph` (transiciones de varias partes), `gestures` (paneles que se arrastran), `animation-performance` (diagnóstico de frames/compositor), `review-animations` (revisión estricta de movimiento), `mobile-native` (que se sienta nativa en el celular), `break-ui` (prueba la pantalla con datos extremos), `fix-layout-shift` (encuentra y corrige saltos CLS en red lenta e interacción), `learn-taste` (convierte correcciones de diseño de una sesión en reglas permanentes).
+- De [Emil Kowalski](https://github.com/emilkowalski/skills), MIT: `emil-design-eng` (detalles de interacción), `remove-animations` (saca animaciones que sobran), `animate` (anima solo cuando ayuda a entender), `choreograph` (transiciones de varias partes), `gestures` (paneles que se arrastran), `mobile-native` (que se sienta nativa en el celular), `break-ui` (prueba la pantalla con datos extremos), `learn-taste` (convierte correcciones de diseño de una sesión en reglas permanentes).
 - De [Julien Thibeaut / ibelick](https://github.com/ibelick/skills), MIT: `extract-taste` (mide cualquier referencia visual — URL, imagen, video — en tokens, reglas numéricas y canvas vivo en código), `create-design-md` (documenta el sistema visual real de un producto en `DESIGN.md`).
 - De [Jakub Krehel](https://github.com/jakubkrehel/skills), MIT: `better-ui` (valores ópticos exactos para superficies, radios concéntricos, sombras e iconos).
 - De [Vercel](https://github.com/vercel-labs/agent-skills), MIT: `web-design-guidelines` (foco, teclado, contraste), `vercel-composition-patterns` (componentes React prolijos), `vercel-react-view-transitions` (transiciones nativas de React).
@@ -42,7 +42,10 @@ Revisar código no tiene skill a propósito: la de Matt se probó contra las alt
 Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
 
 **Navegador**
-- `navegador`: cómo usar `agent-browser` sin tocar las ventanas de Franco, con perfiles propios del agente (`work`, `ttshop`) y una copia por tarea. Propia.
+- `navegador`: cómo usar mi Chromium abierto en el perfil correcto y sin robarme el foco, o un navegador propio invisible. Propia.
+
+**Máquina**
+- `boat`: cómo correr lo pesado en un sandbox de boat.dev. Propia.
 
 **Texto e información**
 - `unslop`: saca las marcas de texto escrito por IA. Propia.

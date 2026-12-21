@@ -5,7 +5,7 @@ description: "Lleva un cambio de punta a punta (Acuerdo, implementación, prueba
 
 # Full stop
 
-Hacé el mismo trabajo que `full-send` —Acuerdo (con **Al terminar: full stop**), implementación, prueba, revisión (`sol-loop` o `council`), PR (`file-pr`) y cuidado del PR (`babysit-pr`)— pero frená con el PR listo para que Franco decida el merge.
+Hacé el mismo trabajo que `full-send` —Acuerdo (con **Al terminar: full stop**), implementación, prueba, revisión (`review-loop` o `council`), PR (`file-pr`) y cuidado del PR (`babysit-pr`)— pero frená con el PR listo para que Franco decida el merge.
 
 Un "full stop" ya autoriza ese trabajo y las pruebas que necesites, sin un "full send" aparte; solo queda afuera el permiso de mergear. Las reglas de abajo mandan sobre `full-send`.
 

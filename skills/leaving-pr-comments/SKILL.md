@@ -22,7 +22,7 @@ Todo comentario en nombre de Franco empieza con esta nota (se renderiza igual en
 Acá empieza el comentario.
 ```
 
-- Usá el nombre público del modelo que escribió el comentario, tal como lo reporta el harness (por ejemplo `Claude Opus 5.5`, `GPT-6.2 Sol`, `Grok 4.7`). Si el harness no lo informa, poné solo el nombre del harness sin adivinar.
+- Usá el nombre público del modelo que escribió el comentario, tal como lo reporta el harness (por ejemplo `Claude Opus 5.6`). Si el harness no lo informa, poné solo el nombre del harness sin adivinar.
 - La autoría va dentro de la nota y la respuesta fuera de ella, empezando la línea con el robot. Sin línea horizontal, título, firma al pie ni segunda autoría.
 - Aplica a comentarios generales del PR, comentarios en línea, respuestas a Bugbot o a personas, y explicaciones antes de resolver o descartar un hallazgo.
 - No aplica a la descripción del PR (ahí la autoría va al final; ver `file-pr`), a mensajes de commit ni a un texto que Franco pidió publicar textual.

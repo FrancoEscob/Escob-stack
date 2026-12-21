@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Hook PreToolUse de Claude Code: corta los navegadores equivocados y dice cuál usar."""
+import json, re, sys
+
+GUION = "node ~/.claude/skills/navegador/scripts/pestana.mjs"
+CON_CUENTA = (r"(accounts|mail|drive|docs|calendar|ads|analytics|console\.cloud)\.google\.com|gohighlevel\.com|dashboard\.stripe\.com"
+              r"|web\.whatsapp\.com|vercel\.com/(dashboard|login)|business\.facebook\.com|adsmanager\.facebook\.com|app\.slack\.com")
+
+def motivo(herramienta, comando):
+    if re.search(r"__(preview_\w+|t3_preview_\w+)$", herramienta):
+        return f"Franco no quiere el navegador de T3. Si la página pide cuenta: {GUION} abrir <Work|TTSHOP|fran> <url>. Si no: agent-browser."
+    if herramienta != "Bash":
+        return None
+    for parte in re.split(r"&&|\|\||[;|\n]", comando):
+        if not re.match(r"\s*(\w+=\S+\s+|timeout \S+\s+|npx (-y )?)*agent-browser\b", parte):
+            continue
+        if re.search(r"--auto-connect|--cdp[ =]\S*9222|\bconnect \S*9222", parte):
+            return f"Eso se engancha a cualquier pestaña de Franco y le roba el foco. Usá {GUION} abrir <Work|TTSHOP|fran> <url> (skill navegador)."
+        if re.search(r"\b(open|goto|navigate)\b", parte) and re.search(CON_CUENTA, parte):
+            return f"Ese sitio pide cuenta y el navegador de pruebas no la tiene. Usá {GUION} abrir <Work|TTSHOP|fran> <url> (skill navegador)."
+    return None
+
+d = json.load(sys.stdin)
+m = motivo(d.get("tool_name", ""), str((d.get("tool_input") or {}).get("command", "")))
+if m:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": m}}, ensure_ascii=False))

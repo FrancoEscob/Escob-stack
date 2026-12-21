@@ -36,9 +36,9 @@ Contale el plan en pocas líneas y preguntale, con tu recomendación:
 - En cada carpeta de skills que nombró el script, una skill del pack abre su `SKILL.md` y apunta al repo.
 - Cada archivo de instrucciones tiene el bloque entre `<!-- Escob-stack: inicio` y `<!-- Escob-stack: fin -->`.
 - Volvé a correr `python3 scripts/setup.py`: tiene que decir que no hay nada nuevo para enlazar ni actualizar.
-- El script instala `agent-browser` si falta (necesita Node/npm). Si avisa que los perfiles del agente `work` o `ttshop` no tienen sesión, decile a Franco qué sitios usa cada uno y que inicie sesión una vez con `python3 skills/navegador/scripts/perfil.py login <perfil> <url>` (se abre una ventana visible).
+- El script instala `agent-browser` si falta (necesita Node/npm). En Windows, si avisa que los perfiles del agente `work` o `ttshop` no tienen sesión, decile a Franco qué sitios usa cada uno y que inicie sesión una vez con `python3 skills/navegador/scripts/perfil.py login <perfil> <url>` (se abre una ventana visible).
 
-Cerrá con Bloqueado en mí, Cambiado y Encontrado.
+Cerrá con el formato de estado de las instrucciones globales.
 
 ## Mantener el pack (solo en el repo)
 
