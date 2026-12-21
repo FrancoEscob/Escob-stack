@@ -6,13 +6,6 @@
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
   },
-  "animation-performance": {
-    "repo": "emilkowalski/skills",
-    "ref": "main",
-    "path": "skills/animation-performance",
-    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-    "description_override": true
-  },
   "better-ui": {
     "repo": "jakubkrehel/skills",
     "ref": "main",
@@ -62,13 +55,6 @@
     "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
     "description_override": true
   },
-  "fix-layout-shift": {
-    "repo": "emilkowalski/skills",
-    "ref": "main",
-    "path": "skills/fix-layout-shift",
-    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-    "description_override": true
-  },
   "gestures": {
     "repo": "emilkowalski/skills",
     "ref": "main",
@@ -80,12 +66,6 @@
     "ref": "main",
     "path": ".",
     "commit": "23e1fde1326abdb5ab2b4cba677d6a14093c78f0"
-  },
-  "grilling": {
-    "repo": "mattpocock/skills",
-    "ref": "main",
-    "path": "skills/productivity/grilling",
-    "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
   },
   "learn-taste": {
     "repo": "emilkowalski/skills",
@@ -106,12 +86,6 @@
     "path": "skills/remove-animations",
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
-  },
-  "review-animations": {
-    "repo": "emilkowalski/skills",
-    "ref": "main",
-    "path": "skills/review-animations",
-    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   "social-fetch": {
     "repo": "coreyhaines31/makerskills",

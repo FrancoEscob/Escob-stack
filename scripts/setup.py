@@ -102,12 +102,14 @@ def separar(texto: str):
     return afuera.strip(), hubo
 
 
-def traer_no_redistribuibles():
+def traer_no_redistribuibles(hacer):
     """Las skills sin licencia para redistribuir no van en el repo: se bajan de su fuente al instalar."""
     import json, subprocess
     fuentes = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     faltan = [n for n, f in fuentes.items() if f.get("redistribuir") is False and not (ROOT / "skills" / n / "SKILL.md").exists()]
-    if faltan:
+    if faltan and not hacer:
+        print(f"Con --aplicar se bajan de su fuente: {', '.join(faltan)}")
+    elif faltan:
         print(f"Bajando de su fuente (no se redistribuyen): {', '.join(faltan)}")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "sync.py"), *faltan], check=False)
     return sorted(p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists())
@@ -115,13 +117,13 @@ def traer_no_redistribuibles():
 
 def main():
     global PACK
-    PACK = traer_no_redistribuibles()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aplicar", action="store_true", help="hacer los cambios (sin esto solo muestra el plan)")
     ap.add_argument("--archivar", action="store_true", help="archivar las skills instaladas que no son del pack")
     ap.add_argument("--limpiar", action="store_true", help="sacar el texto viejo que está fuera del bloque del pack")
     a = ap.parse_args()
     hacer = a.aplicar
+    PACK = traer_no_redistribuibles(hacer)
 
     instalados = [n for n, c in AGENTES.items() if c["casa"].exists()]
     print(f"Repo: {ROOT}\nSistema: {platform.system()}\nAgentes encontrados: {', '.join(instalados) or 'ninguno'}\nSkills del pack: {len(PACK)}\n")
@@ -190,13 +192,14 @@ def main():
             if f.exists():
                 copia = ARCHIVO / "instrucciones" / f"{n}-{f.name}"
                 copia.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, copia)
+                if not copia.exists():  # la primera del día es la que sirve para volver atrás
+                    shutil.copy2(f, copia)
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(contenido, encoding="utf-8")
 
     print("\n== Comandos del pack (bin/)")
     if platform.system() == "Windows":
-        print("Windows: ram-ok, pesado y huerfanos son de Linux; los agentes miran la memoria a mano.")
+        print("Windows: los comandos de bin/ son de Linux.")
     else:
         destino_bin = HOME / ".local" / "bin"
         for exe in sorted((ROOT / "bin").iterdir()):
@@ -228,7 +231,7 @@ def main():
     perfiles = HOME / ".agent-browser" / "perfiles"
     hechos = sorted(p.name for p in perfiles.iterdir()) if perfiles.exists() else []
     faltan = [p for p in ("work", "ttshop") if p not in hechos]
-    if faltan:
+    if faltan and platform.system() == "Windows":
         print(f"Perfiles del agente sin sesión todavía: {', '.join(faltan)}. Franco inicia sesión una vez con "
               f"python3 skills/navegador/scripts/perfil.py login <perfil> <url>")
 

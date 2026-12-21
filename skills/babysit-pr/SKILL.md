@@ -28,7 +28,7 @@ Primero atendé lo que ya está pendiente (checks, hallazgos de Bugbot y comenta
 
 Reglas del watcher:
 
-- **Solo el hilo dueño del PR lo vigila.** Un hijo delegado (revisor, ronda de `sol-loop`, cualquier `delegate_task`) no vigila el PR, para evitar watchers duplicados e hijos colgados.
+- **Solo el hilo dueño del PR lo vigila.** Un hijo delegado (revisor, ronda de `review-loop`, cualquier `delegate_task`) no vigila el PR, para evitar watchers duplicados e hijos colgados.
 - **Un aviso es una noticia, no una decisión de merge.** Verificá siempre los criterios de "Listo cuando" antes de darlo por cerrado o mergear.
 - **Antes de entregar, trabarte o preguntar, dejá de vigilar** (`unwatch_pull_request`, o cortá el comando que espera los checks). Un hilo vigilado queda en "Working" y no le llega a Franco al inbox. Un merge o un cierre cortan la vigilancia solos.
 - Después de cada push volvé a esperar.

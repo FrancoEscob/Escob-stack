@@ -42,10 +42,10 @@ Después, sumá lo que aplique:
 - **Capturas (obligatorio si el cambio se ve):** antes y después lado a lado, o solo el después si es una pantalla o pieza nueva. Ver **Capturas** abajo.
 - **Acuerdo:** cada punto de "Cómo sé que está bien" con ✅ o ❌.
 - **Cómo lo probé:** una línea, con el link del preview cuando esté.
-- **Revisión:** la línea de `sol-loop` o la tabla de `council`.
+- **Revisión:** la línea de `review-loop` o la tabla de `council`.
 - **Hilo:** el link del hilo de T3, si lo tenés.
 
-Cerrá con la autoría (sección **PRs** de las instrucciones globales): `Hecho con <modelo> en <harness>.` Sumá los subagentes que escribieron parte del cambio, por ejemplo: `Hecho con Claude Opus 5.5 en Claude Code; GPT-6.2 Sol escribió el arreglo de fechas.` Usá el nombre que reporta el harness; si no lo sabés, nombrá solo el harness sin adivinar el modelo. Si el harness agrega su propia firma, dejá una sola línea de autoría que incluya el modelo.
+Cerrá con la autoría (sección **PRs** de las instrucciones globales): `Hecho con <modelo> en <harness>.` Sumá los subagentes que escribieron parte del cambio, por ejemplo: `Hecho con <modelo> en Claude Code; <otro modelo> escribió el arreglo de fechas.` Usá el nombre que reporta el harness; si no lo sabés, nombrá solo el harness sin adivinar el modelo. Si el harness agrega su propia firma, dejá una sola línea de autoría que incluya el modelo.
 
 Antes de publicar, revisá título, descripción, citas y adjuntos para no filtrar secretos ni datos privados (tokens, teléfonos o emails de leads, montos de clientes).
 
@@ -59,7 +59,7 @@ Todo PR que cambie algo que alguien ve (pantalla, correo, PDF, widget, texto) ll
 - Mismo encuadre y tamaño en ambas para que la diferencia salte a la vista. Si importa el móvil, sumá también una a 390 px de ancho.
 - En tabla de dos columnas:
   `| Antes | Después |` / `|---|---|` / `| ![antes](url) | ![después](url) |`
-- Sacalas con la herramienta de navegador disponible en tu entorno (por ejemplo `preview_*` en T3 o Playwright). Si la pantalla pide login, usá una cuenta de prueba (las instrucciones del repo dicen cuál).
+- Sacalas con `agent-browser` (skill `navegador`). Si la pantalla pide login, usá una cuenta de prueba (las instrucciones del repo dicen cuál).
 - **Nada privado:** sin teléfonos, emails ni datos de leads o alumnos reales. Usá datos de prueba o tapalos antes de subir.
 - **Cómo subirlas sin navegador:** las imágenes van a la rama huérfana `capturas-pr` del mismo repo, que no comparte historia con el código y no se mergea. Corré esto desde una carpeta temporal para no tocar tu checkout (usá `pr-<n>` si ya sabés el número, o el nombre de la rama si todavía no creaste el PR):
 
@@ -76,7 +76,7 @@ Todo PR que cambie algo que alguien ve (pantalla, correo, PDF, widget, texto) ll
   En la descripción, enlazá cada imagen con el commit que imprimió el último comando (no con el nombre de la rama, así el link no se rompe si después cambia `capturas-pr`):
   `https://github.com/<dueño>/<repo>/blob/<commit>/pr-<n>/antes.png?raw=true`
 
-  Funciona para cualquiera con acceso al repo, también en repos privados (probado). Pasá las imágenes a JPG o achicalas si pesan más de 500 KB. En Origin este método no está probado: si la imagen no se ve, subila desde el editor web del PR en el `input[type=file]` con la skill `navegador` (perfil `work`; `agent-browser upload <selector> <archivo>`), o en T3 con `preview_act` y `upload`.
+  Funciona para cualquiera con acceso al repo, también en repos privados (probado). Pasá las imágenes a JPG o achicalas si pesan más de 500 KB. En Origin este método no está probado: si la imagen no se ve, subila desde el editor web del PR en el `input[type=file]` o avisale a Franco.
 
   Después de subirlas y abrir o editar el PR, abrilo y comprobá que las imágenes cargan bien.
 - Si realmente no podés sacarlas (no hay preview y no levanta en local), no lo ocultes: escribí `Capturas: pendientes, porque …` en la descripción y avisale a Franco.

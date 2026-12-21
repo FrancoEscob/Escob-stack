@@ -13,21 +13,21 @@ Permisos incluidos:
 - Hacer rebase y `--force-with-lease` sobre la rama de este PR.
 - Probar sin preguntar: correr la app, usar el navegador disponible con la cuenta de prueba y sacar capturas (reemplaza cualquier regla de pedir permiso antes de probar).
 
-No te autoriza lo listado en "Cuándo frenar".
+Lo listado en "Cuándo frenar" solo está autorizado si el Acuerdo lo nombra en **Permisos delicados** y Franco lo aprobó.
 
 ## Flujo
 
-0. **Acuerdo.** Si en el hilo ya hay un Acuerdo (por ejemplo de `grilling`), es tu contrato; si Franco pidió grilling primero, esperá su OK antes de tocar código. Si no hay Acuerdo, escribí uno al arrancar siguiendo la sección **Acuerdo** de las instrucciones globales (con **Al terminar: full send**). Cualquier decisión o acceso que necesites de Franco, pedilo ahora y no a la mitad.
+0. **Acuerdo.** Si en el hilo ya hay un Acuerdo (por ejemplo de `grilling`), es tu contrato; si Franco pidió grilling primero, esperá su OK antes de tocar código. Si no hay Acuerdo, escribí uno al arrancar siguiendo la sección **Acuerdo** de las instrucciones globales (con **Al terminar: full send**). Si el trabajo va a tocar algo de "Cuándo frenar", nombralo en **Permisos delicados** y pedí ese OK ahora, una sola vez, junto con cualquier otra decisión o acceso. Con el OK, no lo vuelvas a pedir después.
 1. **Cambio.** Si estás en `main`, creá una rama primero. Hacé el cambio más chico que cumpla el Acuerdo.
 2. **Prueba.** Ver "Prueba".
-3. **Revisión.** Usá `sol-loop`. Si el cambio es grande o toca algo de "Cuándo frenar", usá `council`.
+3. **Revisión.** Usá `review-loop`. Si el cambio es grande o toca algo de "Cuándo frenar", usá `council`.
 4. **PR.** Abrilo con `file-pr`.
 5. **Cuidado del PR.** Usá `babysit-pr` hasta que pase "Puerta".
 6. **Merge.** Cuando pase "Puerta", mergeá desde el PR.
 7. **Comprobación en producción.** Esperá a que el deploy de `main` quede `READY` y probá el cambio en el dominio real con la cuenta de prueba y captura. Si falla, primero deshacelo: abrí un PR con `git revert <sha del merge>` y mergealo enseguida sin esperar a Bugbot. Después avisá.
 8. **Reporte.** Entregá con el formato de "Reporte".
 
-Seguí activo del paso 1 al 8 sin cortar antes de terminar. Si cerrás el turno con checks, Bugbot o el deploy pendientes, el trabajo se traba porque nadie va a volver a escribirte; esperá usando el mecanismo de `babysit-pr`. Si frenás antes del merge, cortá primero la vigilancia del PR (ver `babysit-pr`).
+Seguí activo del paso 1 al 8 sin cortar antes de terminar. Para esperar checks, Bugbot o el deploy, dejá puesto el aviso que explica `babysit-pr` y recién ahí terminá el turno: el aviso te despierta. Sin un aviso puesto, el trabajo queda trabado, porque nadie va a volver a escribirte. Si frenás antes del merge, cortá primero la vigilancia del PR (ver `babysit-pr`).
 
 ## Prueba
 
@@ -48,7 +48,7 @@ Mergeá solo si todo esto se cumple sobre el último commit del PR:
 - La prueba cubre cada punto del Acuerdo y cada cambio del diff.
 - Los checks están en verde (`origin pr checks` / `gh pr checks`), incluidos el build de Vercel y los checks requeridos.
 - Bugbot terminó y cada hallazgo está arreglado o contestado con su razón.
-- `sol-loop` o `council` aprobó, o cada desacuerdo quedó escrito con su razón.
+- `review-loop` o `council` aprobó, o cada desacuerdo quedó escrito con su razón.
 - Si el cambio se ve, la descripción del PR incluye capturas de antes y después (o explica por qué no se pudieron sacar, ver `file-pr`).
 - Ninguna persona pidió cambios sin resolver.
 - La rama está al día con `main` y el repo permite mergear (`origin pr requirements` sin bloqueos / `gh pr view --json mergeable`).
@@ -58,7 +58,7 @@ Mergeá en el PR con `origin pr merge <n> --squash` o `gh pr merge <n> --squash`
 
 ## Cuándo frenar
 
-Aunque Franco haya dicho "full send", no mergees solo en estos casos; completá el flujo de `full-stop` y frená con el PR listo:
+Aunque Franco haya dicho "full send", no mergees solo en estos casos si el Acuerdo aprobado no los nombra; completá el flujo de `full-stop` y frená con el PR listo:
 
 - SQL o migraciones contra bases remotas; ingest, sync, backfill o cron.
 - Algo que manda mensajes a leads, clientes o al equipo (GHL, email, WhatsApp, Slack).
@@ -82,8 +82,9 @@ PR: <link>
 - ✅ <punto> — <cómo lo comprobé> (captura)
 - ❌ <punto> — <qué falta y por qué>
 
-**Bloqueado en mí:** nada, o la pregunta.
-**Cambiado:** lo que decidí por vos, una línea por cosa.
+**Hecho:** lo que decidí por vos, una línea por cosa.
+**Falta:** nada, o qué.
+**Necesito de vos:** nada, o la acción concreta.
 **Encontrado:** lo que vi y no toqué.
 **Deshacer:** PR con `git revert <sha del merge>`
 **Mensaje para el equipo:** (solo si lo van a notar)
