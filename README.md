@@ -46,6 +46,7 @@ Cómo se combinan las de diseño está en [SKILL-SET.md](SKILL-SET.md).
 
 **Máquina**
 - `boat`: cómo correr lo pesado en un sandbox de boat.dev. Propia.
+- `limpieza`: muestra lo que dejaron olvidado los agentes y quita lo que no pierde trabajo. Propia.
 
 **Texto e información**
 - `unslop`: saca las marcas de texto escrito por IA. Propia.
