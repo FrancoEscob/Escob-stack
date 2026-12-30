@@ -53,6 +53,7 @@ La máquina la comparten muchos agentes y ya se congeló por falta de RAM.
 - **Lo pesado va a boat.dev** (skill `boat`): build, lint o tests del repo entero, Docker, servidores de desarrollo, navegadores para verificar y videos. Nunca subas un `.env` real.
 - **Acá queda lo liviano:** lint y tests de los archivos que tocaste, git, PRs y lo que usa mi Chromium. Si boat no anda o algo pesado no puede correr ahí, avisame en vez de correrlo acá.
 - **Al terminar, apagá y borrá lo tuyo:** sandboxes, servidores, navegadores, contenedores, worktrees y ramas locales sin uso. Cerrá por pid o por puerto, nunca con `pkill -f`. Lo que tenga cambios sin publicar o sea de otro hilo no se toca: avisame.
+- **Los temporales chicos no los borres:** `/tmp` se vacía al reiniciar. Está en la RAM, así que lo que pase de 500 MB sí. Para borrar algo, escribí la ruta completa, sin variables ni `*`: es lo que frena el control de borrados.
 - La skill `limpieza` muestra lo olvidado y quita lo que no pierde nada. Podés limpiar sin preguntarme los contenedores parados (sin sus volúmenes) y los worktrees sin cambios ni actividad en 2 días.
 
 ## Acuerdo

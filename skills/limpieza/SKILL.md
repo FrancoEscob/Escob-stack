@@ -8,9 +8,12 @@ description: Revisa y limpia lo que dejaron olvidado los agentes en la máquina 
 ```sh
 python3 scripts/revisar.py            # informe, no borra nada
 python3 scripts/revisar.py --quitar   # quita los worktrees de los que no se pierde nada
+python3 scripts/revisar.py --restos   # borra lo que se regenera solo y nadie usa hace 14 días
 ```
 
 `--quitar` alcanza a los worktrees sin actividad en 2 días que no tienen cambios sin guardar y cuyo contenido ya está publicado o en la rama principal, también si el PR se mergeó con squash. Las ramas quedan en su repo. Los `.env` que no son iguales a los del repo se copian a `~/respaldos/`. Si hay otro archivo que git ignora, como una base de datos local, el worktree queda y el script dice por qué.
+
+`--restos` alcanza a los `.next` de proyectos quietos, las versiones viejas de Claude, Codex y Convex, la caché de `npx` y los registros viejos de T3. Nunca borra la versión en uso. Las capturas de T3 quedan, porque los hilos viejos las muestran.
 
 **Terminado cuando:** corriste el informe de nuevo, le dijiste a Franco cuánto espacio libre había y cuánto hay, y lo que quedó pendiente está en una lista con tamaño y motivo.
 
@@ -18,7 +21,7 @@ python3 scripts/revisar.py --quitar   # quita los worktrees de los que no se pie
 
 | Sin preguntar | Preguntando antes, con tamaño y contenido | Nunca |
 |---|---|---|
-| Lo que quita `--quitar` | Volúmenes de Docker: pueden tener datos | Chats y bases de T3, Claude y Codex |
+| Lo que quitan `--quitar` y `--restos` | Volúmenes de Docker: pueden tener datos | Chats y bases de T3, Claude y Codex |
 | Contenedores parados | Worktrees con cambios o commits sin publicar | `~/.t3/userdata` |
 | Lo que creaste vos en este hilo | Cachés, videos, descargas, papelera | Carpetas que otro proceso está usando |
 
