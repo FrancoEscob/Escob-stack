@@ -4,11 +4,14 @@
   revisar.py                    informe
   revisar.py --quitar           además quita los worktrees de los que no se pierde nada
   revisar.py --quitar --dias 7  lo mismo, con 7 días sin actividad (por defecto 2)
+  revisar.py --restos           además borra lo que se regenera solo y no se usa hace 14 días
 """
-import argparse, collections, filecmp, os, shutil, subprocess, time
+import argparse, collections, filecmp, glob, os, re, shutil, subprocess, time
 from concurrent.futures import ThreadPoolExecutor
 
 CASA = os.path.expanduser("~")
+RAICES = [d for d in (f"{CASA}/.t3/worktrees", f"{CASA}/.t3/scratch", f"{CASA}/Projects", f"{CASA}/WORK") if os.path.isdir(d)]
+DIAS_RESTOS = 14
 # Se vuelven a generar solos: ni cuentan como actividad ni hay que guardarlos.
 REGENERABLES = {"node_modules", ".next", ".turbo", ".venv", "__pycache__", ".wrangler", ".vercel",
                 "dist", "build", "out", "coverage", "test-results", "playwright-report",
@@ -33,10 +36,9 @@ def salida(*cmd, t=60):
 
 def buscar():
     """Los worktrees enlazados (los que tienen .git como archivo), sin submódulos."""
-    raices = [d for d in (f"{CASA}/.t3/worktrees", f"{CASA}/.t3/scratch", f"{CASA}/Projects", f"{CASA}/WORK") if os.path.isdir(d)]
-    if not raices:
+    if not RAICES:
         return {}
-    hallados = salida("find", *raices, "-xdev", "-maxdepth", "7", "-name", "node_modules", "-prune", "-o",
+    hallados = salida("find", *RAICES, "-xdev", "-maxdepth", "7", "-name", "node_modules", "-prune", "-o",
                       "-name", ".git", "-type", "f", "-print", t=110).splitlines()
     repos = {}
     for f in sorted(set(hallados)):
@@ -65,6 +67,54 @@ def ultima_actividad(w):
                 except OSError:
                     pass
     return ultimo
+
+
+def procesos(que):
+    """Lo que apunta cada proceso: su carpeta de trabajo (cwd) o su programa (exe)."""
+    for p in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            yield os.readlink(f"/proc/{p}/{que}")
+        except OSError:
+            pass
+
+
+def trabajando_en(carpeta):
+    return any((c + "/").startswith(carpeta + "/") for c in procesos("cwd"))
+
+
+def restos():
+    """Lo que se vuelve a generar o bajar solo y nadie usa hace DIAS_RESTOS días: [(ruta, qué es)]."""
+    limite, hallados = time.time() - DIAS_RESTOS * 86400, []
+    for raiz in RAICES:
+        for base, carpetas, archivos in os.walk(raiz):
+            if ".next" in carpetas and "package.json" in archivos and ultima_actividad(base) < limite and not trabajando_en(base):
+                hallados.append((f"{base}/.next", "compilado"))
+            carpetas[:] = [c for c in carpetas if c not in REGENERABLES and c != ".git"]
+    en_uso = {os.path.realpath(f"{CASA}/.local/bin/claude"), *procesos("exe")}
+    en_uso |= {os.path.realpath(c) for c in glob.glob(f"{CASA}/.codex/packages/*/current")}
+    convex = sorted(glob.glob(f"{CASA}/.cache/convex/binaries/*"), key=os.path.getmtime)
+    en_uso |= set(convex[-1:])
+    viejos = [(v, "versión vieja") for v in (*glob.glob(f"{CASA}/.local/share/claude/versions/*"),
+                                             *glob.glob(f"{CASA}/.codex/packages/*/releases/*"), *convex)]
+    viejos += [(n, "caché de npx") for n in glob.glob(f"{CASA}/.npm/_npx/*")]
+    viejos += [(r, "registro viejo de T3") for r in glob.glob(f"{CASA}/.t3/userdata/logs/**", recursive=True)
+               if re.search(r"\.(log|ndjson)\.\d+$", r)]
+    return hallados + [(v, q) for v, q in viejos
+                       if os.path.getmtime(v) < limite and not any((u + "/").startswith(v + "/") for u in en_uso)]
+
+
+def escritura():
+    """Procesos que escribieron más de 10 GB en disco: [(GB, GB por hora, pid, nombre)]."""
+    arranque, tics, r = float(open("/proc/uptime").read().split()[0]), os.sysconf("SC_CLK_TCK"), []
+    for p in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            gb = int(re.search(r"^write_bytes: (\d+)", open(f"/proc/{p}/io").read(), re.M)[1]) / 1e9
+            horas = (arranque - int(open(f"/proc/{p}/stat").read().rsplit(")", 1)[1].split()[19]) / tics) / 3600
+            if gb > 10:
+                r.append((gb, gb / max(horas, 0.1), p, open(f"/proc/{p}/comm").read().strip()))
+        except OSError:
+            pass
+    return sorted(r, reverse=True)
 
 
 def mirar(w, repo, base, dias):
@@ -96,7 +146,7 @@ def quitar(r, todos, resguardo):
     w = r["w"]
     if any(x.startswith(w + "/") for x in todos):
         return "tiene otro worktree adentro"
-    if any((salida("readlink", f"/proc/{p}/cwd") + "/").startswith(w + "/") for p in os.listdir("/proc") if p.isdigit()):
+    if trabajando_en(w):
         return "hay un proceso trabajando ahí"
     claves, raros = [], []
     for i in r["ignorados"]:
@@ -132,6 +182,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--quitar", action="store_true")
     a.add_argument("--dias", type=float, default=2)
+    a.add_argument("--restos", action="store_true")
     op = a.parse_args()
 
     repos = buscar()
@@ -156,6 +207,17 @@ def main():
         for r, motivo in quedan:
             print(f"  queda {r['w'].replace(CASA, '~')}: {motivo}")
 
+    print(f"\n== Restos que se regeneran solos, sin uso hace {DIAS_RESTOS} días")
+    for ruta, que in restos():
+        mb = (salida("du", "-xsm", ruta) or "0").split()[0]
+        if op.restos:
+            shutil.rmtree(ruta) if os.path.isdir(ruta) and not os.path.islink(ruta) else os.remove(ruta)
+        print(f"  {mb:>5} MB  {que}  {ruta.replace(CASA, '~')}{'  borrado' if op.restos else ''}")
+
+    print("\n== Escribieron más de 10 GB en disco desde que arrancaron")
+    for gb, por_hora, pid, nombre in escritura():
+        print(f"  {gb:4.0f} GB  {por_hora:.1f} GB por hora  {nombre} (pid {pid})")
+
     print("\n== Procesos de más de 6 h (servidores, navegadores invisibles, tests)")
     for l in salida("ps", "-eo", "pid=,etimes=,rss=,args=").splitlines():
         pid, seg, kb, cmd = l.split(None, 3)
@@ -163,7 +225,8 @@ def main():
             print(f"  pid {pid}  {int(seg) // 3600} h  {int(kb) // 1024} MB  {cmd[:110]}")
 
     print("\n== Docker")
-    print(salida("docker", "system", "df") or "  no responde")
+    # Docker arranca solo cuando alguien lo usa: preguntarle lo prendería.
+    print("  apagado" if salida("systemctl", "is-active", "docker") == "inactive" else salida("docker", "system", "df") or "  no responde")
     print("\n== Lo que más ocupa")
     fijos = [f"{CASA}/{d}" for d in (".cache", ".t3/scratch", ".t3/worktrees", ".t3/userdata", ".claude/projects", ".claude-mythos/projects",
                                      ".codex", ".local/share/Trash")] + ["/var/cache/pacman/pkg", "/var/lib/systemd/coredump", "/var/log"]
